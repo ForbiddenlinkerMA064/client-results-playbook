@@ -2,2339 +2,1676 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Forbidden Linker — Client Results</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forbidden Linker · Client Results</title>
+<meta name="description" content="Three LinkedIn profiles rebuilt into inbound pipelines. Six months of client analytics, screenshotted. 7 impressions to 81,581.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forbidden Linker · Client Results">
+<meta property="og:description" content="Three LinkedIn profiles rebuilt into inbound pipelines. Six months of client analytics, screenshotted. 7 impressions to 81,581.">
+<meta property="og:url" content="https://forbiddenlinkerma064.github.io/client-results-playbook/">
+<meta property="og:image" content="https://forbiddenlinkerma064.github.io/client-results-playbook/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="690">
+<meta name="twitter:card" content="summary_large_image">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<script>document.documentElement.classList.add('js');</script>
+
 <style>
-/* ═══════════════════════════════════════════
-   RESET & FOUNDATIONS
-   ═══════════════════════════════════════════ */
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-:root {
-  --bg-void: #060608;
-  --bg-deep: #0a0a0f;
-  --bg-surface: #111118;
-  --bg-card: #16161f;
-  --bg-elevated: #1c1c28;
-
-  --text-primary: #eeeef0;
-  --text-secondary: #8a8a9a;
-  --text-muted: #55556a;
-
-  --accent-cyan: #00d4ff;
-  --accent-blue: #3355ff;
-  --accent-purple: #8b5cf6;
-  --accent-amber: #f59e0b;
-  --accent-green: #10b981;
-  --accent-red: #ef4444;
-
-  --gradient-main: linear-gradient(135deg, #00d4ff 0%, #3355ff 50%, #8b5cf6 100%);
-  --gradient-warm: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(0,212,255,0.15) 0%, rgba(51,85,255,0.15) 100%);
-
-  --glass-bg: rgba(255,255,255,0.03);
-  --glass-border: rgba(255,255,255,0.06);
-  --glass-hover: rgba(255,255,255,0.07);
-
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'DM Sans', -apple-system, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-html {
-  scroll-behavior: smooth;
-  background: var(--bg-void);
-  color: var(--text-primary);
-  font-family: var(--sans);
-  font-size: 16px;
-  -webkit-font-smoothing: antialiased;
-}
-
-body {
-  overflow-x: hidden;
-  background: var(--bg-void);
-}
-
-::selection {
-  background: rgba(0,212,255,0.25);
-  color: var(--text-primary);
-}
-
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; display: block; }
-
-/* ═══════════════════════════════════════════
-   NOISE TEXTURE OVERLAY
-   ═══════════════════════════════════════════ */
-body::before {
-  content: '';
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.4;
-}
-
-/* ═══════════════════════════════════════════
-   UTILITY CLASSES
-   ═══════════════════════════════════════════ */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 clamp(1.5rem, 4vw, 4rem);
-}
-
-.section-pad {
-  padding: clamp(4rem, 10vh, 8rem) 0;
-}
-
-.label {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent-cyan);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.label::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  box-shadow: 0 0 12px var(--accent-cyan);
-  animation: pulse-dot 2s ease-in-out infinite;
-}
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.5; transform: scale(0.8); }
-}
-
-.gradient-text {
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ═══════════════════════════════════════════
-   SCROLL REVEAL ANIMATIONS
-   ═══════════════════════════════════════════ */
-.reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
-}
-
-.reveal.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
-.reveal-delay-5 { transition-delay: 0.5s; }
-
-/* ═══════════════════════════════════════════
-   NAVIGATION
-   ═══════════════════════════════════════════ */
-.nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  padding: 1.2rem 0;
-  transition: all 0.4s var(--ease-out-expo);
-  backdrop-filter: blur(0px);
-}
-
-.nav.scrolled {
-  background: rgba(6,6,8,0.85);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-border);
-  padding: 0.8rem 0;
-}
-
-.nav-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 clamp(1.5rem, 4vw, 4rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.nav-logo {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-}
-
-.nav-logo span { color: var(--accent-cyan); }
-
-.nav-links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-}
-
-.nav-links a {
-  font-size: 0.82rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  transition: color 0.3s;
-  letter-spacing: 0.02em;
-}
-
-.nav-links a:hover { color: var(--text-primary); }
-
-.nav-cta {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.6rem 1.4rem;
-  border: 1px solid rgba(0,212,255,0.3);
-  border-radius: 100px;
-  color: var(--accent-cyan);
-  transition: all 0.3s;
-}
-
-.nav-cta:hover {
-  background: rgba(0,212,255,0.1);
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 20px rgba(0,212,255,0.15);
-}
-
-@media (max-width: 768px) {
-  .nav-links { display: none; }
-}
-
-/* ═══════════════════════════════════════════
-   HERO SECTION
-   ═══════════════════════════════════════════ */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  padding-top: 6rem;
-}
-
-.hero-bg {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  z-index: 0;
-}
-
-.hero-bg .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.15;
-  animation: float-orb 20s ease-in-out infinite;
-}
-
-.hero-bg .orb-1 {
-  width: 600px; height: 600px;
-  background: var(--accent-cyan);
-  top: -200px; right: -100px;
-  animation-delay: 0s;
-}
-
-.hero-bg .orb-2 {
-  width: 500px; height: 500px;
-  background: var(--accent-purple);
-  bottom: -150px; left: -100px;
-  animation-delay: -7s;
-}
-
-.hero-bg .orb-3 {
-  width: 300px; height: 300px;
-  background: var(--accent-blue);
-  top: 40%; left: 40%;
-  animation-delay: -14s;
-}
-
-@keyframes float-orb {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  33% { transform: translate(30px, -30px) scale(1.05); }
-  66% { transform: translate(-20px, 20px) scale(0.95); }
-}
-
-.hero-grid-lines {
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-  background-size: 80px 80px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-eyebrow {
-  font-family: var(--mono);
-  font-size: clamp(0.65rem, 1vw, 0.75rem);
-  font-weight: 600;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: var(--accent-cyan);
-  margin-bottom: 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.hero-eyebrow::before {
-  content: '';
-  width: 40px;
-  height: 1px;
-  background: var(--accent-cyan);
-}
-
-.hero h1 {
-  font-family: var(--serif);
-  font-size: clamp(2.8rem, 7vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  max-width: 900px;
-  margin-bottom: 1.5rem;
-}
-
-.hero h1 em {
-  font-style: italic;
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.hero-sub {
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  font-weight: 400;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  max-width: 560px;
-  margin-bottom: 3rem;
-}
-
-.hero-stats {
-  display: flex;
-  gap: clamp(2rem, 4vw, 4rem);
-  flex-wrap: wrap;
-}
-
-.hero-stat {
-  position: relative;
-}
-
-.hero-stat-number {
-  font-family: var(--mono);
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 600;
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.2;
-}
-
-.hero-stat-label {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-  letter-spacing: 0.02em;
-}
-
-.scroll-indicator {
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-muted);
-  font-size: 0.7rem;
-  font-family: var(--mono);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  animation: bounce-down 2s ease-in-out infinite;
-}
-
-.scroll-indicator .line {
-  width: 1px;
-  height: 40px;
-  background: linear-gradient(to bottom, var(--text-muted), transparent);
-}
-
-@keyframes bounce-down {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
-}
-
-/* ═══════════════════════════════════════════
-   SOCIAL PROOF BAR
-   ═══════════════════════════════════════════ */
-.proof-bar {
-  border-top: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
-  background: var(--bg-deep);
-  padding: 2rem 0;
-  overflow: hidden;
-}
-
-.proof-scroll {
-  display: flex;
-  gap: 3rem;
-  align-items: center;
-  animation: scroll-left 30s linear infinite;
-  width: max-content;
-}
-
-.proof-scroll .company {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  white-space: nowrap;
-  opacity: 0.6;
-  transition: opacity 0.3s;
-}
-
-.proof-scroll .company:hover { opacity: 1; }
-
-.proof-scroll .dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--text-muted);
-  opacity: 0.3;
-  flex-shrink: 0;
-}
-
-@keyframes scroll-left {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-/* ═══════════════════════════════════════════
-   METRICS SECTION
-   ═══════════════════════════════════════════ */
-.metrics-section {
-  background: var(--bg-deep);
-  position: relative;
-}
-
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-}
-
-.metric-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  text-align: center;
-  transition: all 0.4s var(--ease-out-expo);
-  position: relative;
-  overflow: hidden;
-}
-
-.metric-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 1px;
-  background: var(--gradient-main);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.metric-card:hover {
-  background: var(--glass-hover);
-  transform: translateY(-4px);
-  border-color: rgba(0,212,255,0.15);
-}
-
-.metric-card:hover::before { opacity: 1; }
-
-.metric-number {
-  font-family: var(--mono);
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  font-weight: 600;
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
-}
-
-.metric-suffix {
-  font-size: 0.6em;
-  opacity: 0.7;
-}
-
-.metric-label {
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-muted);
-  margin-top: 0.5rem;
-  letter-spacing: 0.03em;
-}
-
-.metric-sub {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--accent-green);
-  margin-top: 0.35rem;
-  letter-spacing: 0.05em;
-}
-
-/* ═══════════════════════════════════════════
-   CASE STUDY SECTIONS
-   ═══════════════════════════════════════════ */
-.case-study {
-  position: relative;
-}
-
-.case-study + .case-study {
-  border-top: 1px solid var(--glass-border);
-}
-
-.case-header {
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-}
-
-.case-client-name {
-  font-family: var(--serif);
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 400;
-  line-height: 1.1;
-  margin-bottom: 0.75rem;
-}
-
-.case-tagline {
-  font-size: clamp(1rem, 1.5vw, 1.15rem);
-  color: var(--text-secondary);
-  max-width: 600px;
-  line-height: 1.6;
-}
-
-.case-meta {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1.5rem;
-  flex-wrap: wrap;
-}
-
-.case-meta-item {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.case-meta-item strong {
-  color: var(--text-secondary);
-  font-weight: 600;
-}
-
-/* Before/After Grid */
-.before-after {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-@media (max-width: 768px) {
-  .before-after { grid-template-columns: 1fr; }
-}
-
-.ba-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: all 0.4s var(--ease-out-expo);
-}
-
-.ba-card:hover {
-  border-color: rgba(0,212,255,0.15);
-  transform: translateY(-2px);
-}
-
-.ba-header {
-  padding: 1rem 1.5rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.ba-badge {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.3rem 0.7rem;
-  border-radius: 100px;
-}
-
-.ba-badge.before {
-  background: rgba(239,68,68,0.1);
-  color: var(--accent-red);
-  border: 1px solid rgba(239,68,68,0.2);
-}
-
-.ba-badge.after {
-  background: rgba(16,185,129,0.1);
-  color: var(--accent-green);
-  border: 1px solid rgba(16,185,129,0.2);
-}
-
-.ba-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.ba-image {
-  padding: 0;
-  background: #f5f5f5;
-}
-
-.ba-image img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.ba-stat {
-  padding: 1rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1px solid var(--glass-border);
-}
-
-.ba-stat-value {
-  font-family: var(--mono);
-  font-size: 1.3rem;
-  font-weight: 700;
-}
-
-.ba-stat-value.red { color: var(--accent-red); }
-.ba-stat-value.green { color: var(--accent-green); }
-
-.ba-stat-label {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-/* Screenshot Gallery */
-.screenshot-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 3rem;
-}
-
-@media (max-width: 900px) {
-  .screenshot-gallery { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 550px) {
-  .screenshot-gallery { grid-template-columns: 1fr; }
-}
-
-.ss-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 12px;
-  overflow: hidden;
-  transition: all 0.4s var(--ease-out-expo);
-  cursor: pointer;
-}
-
-.ss-card:hover {
-  border-color: rgba(0,212,255,0.2);
-  transform: translateY(-3px);
-  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-}
-
-.ss-card img {
-  width: 100%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  object-position: top;
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.ss-card .ss-caption {
-  padding: 0.9rem 1rem;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.4;
-}
-
-.ss-card .ss-metric {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-cyan);
-  display: block;
-  margin-top: 0.3rem;
-}
-
-/* Lead Cards */
-.leads-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.25rem;
-  margin-bottom: 3rem;
-}
-
-.lead-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: all 0.4s var(--ease-out-expo);
-}
-
-.lead-card:hover {
-  border-color: rgba(245,158,11,0.2);
-  background: var(--glass-hover);
-}
-
-.lead-card-header {
-  padding: 1.25rem 1.5rem 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.lead-source {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.25rem 0.6rem;
-  border-radius: 100px;
-  background: rgba(245,158,11,0.1);
-  color: var(--accent-amber);
-  border: 1px solid rgba(245,158,11,0.2);
-}
-
-.lead-country {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.lead-card-body {
-  padding: 1rem 1.5rem 1.25rem;
-}
-
-.lead-card-body h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  margin-bottom: 0.35rem;
-}
-
-.lead-card-body p {
-  font-size: 0.8rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-.lead-card img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Case Study Metrics Row */
-.case-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 3rem;
-}
-
-@media (max-width: 600px) {
-  .case-metrics { grid-template-columns: 1fr; }
-}
-
-.case-metric {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 1.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.case-metric::after {
-  content: '';
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--gradient-main);
-  opacity: 0.5;
-}
-
-.case-metric-value {
-  font-family: var(--mono);
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 600;
-  background: var(--gradient-main);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-.case-metric-label {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  margin-top: 0.25rem;
-}
-
-.case-metric-change {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--accent-green);
-  margin-top: 0.5rem;
-}
-
-/* ═══════════════════════════════════════════
-   COMPANIES SECTION
-   ═══════════════════════════════════════════ */
-.companies-section {
-  background: var(--bg-surface);
-  border-top: 1px solid var(--glass-border);
-  border-bottom: 1px solid var(--glass-border);
-}
-
-.companies-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  justify-content: center;
-  max-width: 800px;
-  margin: 2rem auto 0;
-}
-
-.company-chip {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  padding: 0.5rem 1rem;
-  border-radius: 100px;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  color: var(--text-secondary);
-  transition: all 0.3s;
-}
-
-.company-chip:hover {
-  border-color: rgba(0,212,255,0.2);
-  color: var(--text-primary);
-  background: rgba(0,212,255,0.05);
-}
-
-.company-chip.highlight {
-  border-color: rgba(0,212,255,0.2);
-  color: var(--accent-cyan);
-  background: rgba(0,212,255,0.05);
-}
-
-/* ═══════════════════════════════════════════
-   THE SYSTEM SECTION
-   ═══════════════════════════════════════════ */
-.system-section {
-  background: var(--bg-void);
-}
-
-.system-layers {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-
-@media (max-width: 768px) {
-  .system-layers { grid-template-columns: 1fr; }
-}
-
-.layer-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  transition: all 0.4s var(--ease-out-expo);
-  position: relative;
-  overflow: hidden;
-}
-
-.layer-card:hover {
-  background: var(--glass-hover);
-  transform: translateY(-4px);
-  border-color: rgba(255,255,255,0.1);
-}
-
-.layer-number {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.layer-number .num {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-
-.layer-card:nth-child(1) .num {
-  background: rgba(0,212,255,0.1);
-  color: var(--accent-cyan);
-  border: 1px solid rgba(0,212,255,0.2);
-}
-
-.layer-card:nth-child(2) .num {
-  background: rgba(139,92,246,0.1);
-  color: var(--accent-purple);
-  border: 1px solid rgba(139,92,246,0.2);
-}
-
-.layer-card:nth-child(3) .num {
-  background: rgba(245,158,11,0.1);
-  color: var(--accent-amber);
-  border: 1px solid rgba(245,158,11,0.2);
-}
-
-.layer-card h3 {
-  font-family: var(--serif);
-  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
-  font-weight: 400;
-  margin-bottom: 0.75rem;
-  line-height: 1.2;
-}
-
-.layer-card p {
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  line-height: 1.65;
-  margin-bottom: 1.5rem;
-}
-
-.layer-items {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.layer-items li {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  padding-left: 1.25rem;
-  position: relative;
-}
-
-.layer-items li::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  opacity: 0.5;
-}
-
-.layer-card:nth-child(2) .layer-items li::before { background: var(--accent-purple); }
-.layer-card:nth-child(3) .layer-items li::before { background: var(--accent-amber); }
-
-.layer-timeline {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--glass-border);
-}
-
-/* ═══════════════════════════════════════════
-   ICP SECTION
-   ═══════════════════════════════════════════ */
-.icp-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
-  margin-top: 3rem;
-}
-
-@media (max-width: 700px) {
-  .icp-grid { grid-template-columns: 1fr; }
-}
-
-.icp-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: clamp(1.5rem, 3vw, 2rem);
-  transition: all 0.4s var(--ease-out-expo);
-}
-
-.icp-card:hover {
-  background: var(--glass-hover);
-  border-color: rgba(255,255,255,0.1);
-  transform: translateY(-3px);
-}
-
-.icp-icon {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  display: block;
-}
-
-.icp-card h4 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.icp-card .icp-problem {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-
-.icp-card .icp-outcome {
-  font-size: 0.82rem;
-  color: var(--accent-green);
-  font-weight: 500;
-  padding-left: 1rem;
-  border-left: 2px solid rgba(16,185,129,0.3);
-}
-
-/* ═══════════════════════════════════════════
-   CTA SECTION
-   ═══════════════════════════════════════════ */
-.cta-section {
-  position: relative;
-  overflow: hidden;
-  text-align: center;
-}
-
-.cta-section::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: radial-gradient(ellipse at center, rgba(0,212,255,0.06) 0%, transparent 60%);
-}
-
-.cta-content {
-  position: relative;
-  z-index: 1;
-}
-
-.cta-section h2 {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.1;
-  margin-bottom: 1rem;
-}
-
-.cta-section .cta-sub {
-  font-size: clamp(0.95rem, 1.3vw, 1.1rem);
-  color: var(--text-secondary);
-  max-width: 500px;
-  margin: 0 auto 2.5rem;
-  line-height: 1.6;
-}
-
-.cta-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2.5rem;
-  border-radius: 100px;
-  background: var(--gradient-main);
-  color: white;
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 600;
-  border: none;
-  cursor: pointer;
-  transition: all 0.4s var(--ease-out-expo);
-  text-decoration: none;
-  box-shadow: 0 0 40px rgba(0,212,255,0.15);
-}
-
-.cta-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 40px rgba(0,212,255,0.3);
-}
-
-.cta-button svg {
-  width: 18px;
-  height: 18px;
-  transition: transform 0.3s;
-}
-
-.cta-button:hover svg {
-  transform: translateX(3px);
-}
-
-.cta-trust {
-  margin-top: 2rem;
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-/* ═══════════════════════════════════════════
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root{
+  --bg:#0a0c10;
+  --surface:#12151b;
+  --surface-2:#191d25;
+  --line:#262c36;
+  --line-soft:#1b2027;
+
+  --ink:#f2f5f8;
+  --ink-2:#a8b3bd;
+  --ink-3:#79848f;
+
+  --cyan:#22d3ee;
+  --cyan-deep:#0891b2;
+  --cyan-glow:rgba(34,211,238,.20);
+  --dead:#6b7681;
+
+  --sans:'Archivo', ui-sans-serif, -apple-system, 'Segoe UI', sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --shell:min(1240px, 100% - clamp(2rem, 7vw, 7rem));
+  --r:14px;
+  --r-sm:8px;
+
+  --out:cubic-bezier(.16,1,.3,1);
+  --out-soft:cubic-bezier(.33,1,.68,1);
+
+  --z-curve:0;
+  --z-base:1;
+  --z-sticky:20;
+  --z-nav:40;
+  --z-modal:60;
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{
+  background:var(--bg);
+  color-scheme:dark;
+  -webkit-text-size-adjust:100%;
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+body{
+  font-family:var(--sans);
+  font-variation-settings:'wdth' 100;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:1rem;
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+::selection{background:var(--cyan);color:#04262d}
+
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+:focus-visible{
+  outline:2px solid var(--cyan);
+  outline-offset:3px;
+  border-radius:2px;
+}
+
+.shell{width:var(--shell);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.skip{
+  position:absolute;top:0;left:50%;translate:-50% -120%;
+  z-index:100;background:var(--cyan);color:#04262d;
+  padding:.7rem 1.2rem;border-radius:0 0 var(--r-sm) var(--r-sm);
+  font-weight:700;font-size:.9rem;
+  transition:translate .2s var(--out);
+}
+.skip:focus{translate:-50% 0}
+
+/* ============================================================
+   TYPE SCALE
+   ============================================================ */
+h1,h2,h3,h4{
+  font-weight:800;
+  line-height:1.02;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+/* Capped so "inbound pipelines." holds one line inside the hero's left column.
+   A hero headline that wraps to 4 lines is a size error, not a copy error. */
+h1{font-size:clamp(2.35rem,5vw,4.15rem);font-variation-settings:'wdth' 92}
+h2{font-size:clamp(2rem,4.6vw,3.5rem);font-variation-settings:'wdth' 94}
+h3{font-size:clamp(1.35rem,2.4vw,1.9rem);letter-spacing:-.025em}
+h4{font-size:1.06rem;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+
+p{text-wrap:pretty}
+
+.lede{
+  font-size:clamp(1.02rem,1.5vw,1.2rem);
+  color:var(--ink-2);
+  line-height:1.6;
+  max-width:56ch;
+}
+
+.mono{
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.02em;
+}
+
+.tag{
+  font-family:var(--mono);
+  font-size:.68rem;
+  font-weight:500;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--cyan);
+}
+
+.section{padding-block:clamp(5rem,11vw,9.5rem)}
+.rule{height:1px;background:var(--line-soft);border:0}
+
+/* ============================================================
+   REVEAL (additive only, never gates visibility without JS)
+   ============================================================ */
+.js .rv{opacity:0;translate:0 22px;transition:opacity .75s var(--out),translate .75s var(--out)}
+.js .rv.in{opacity:1;translate:0 0}
+.js .rv-d1{transition-delay:.07s}
+.js .rv-d2{transition-delay:.14s}
+.js .rv-d3{transition-delay:.21s}
+
+/* headline mask wipe */
+.js .wipe span{display:block;overflow:hidden;padding-block:.06em;margin-block:-.06em}
+.js .wipe span > i{
+  display:block;font-style:inherit;
+  translate:0 105%;
+  transition:translate .95s var(--out);
+}
+.js .wipe.in span > i{translate:0 0}
+.js .wipe.in span:nth-child(2) > i{transition-delay:.09s}
+.js .wipe.in span:nth-child(3) > i{transition-delay:.18s}
+
+@media (prefers-reduced-motion:reduce){
+  .js .rv,.js .wipe span > i{opacity:1!important;translate:none!important;transition:none!important}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:fixed;inset:0 0 auto 0;z-index:var(--z-nav);
+  transition:background .35s var(--out),border-color .35s var(--out),backdrop-filter .35s var(--out);
+  border-bottom:1px solid transparent;
+}
+.nav.stuck{
+  background:rgba(10,12,16,.72);
+  backdrop-filter:blur(18px) saturate(150%);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  border-bottom-color:var(--line-soft);
+}
+.nav-in{
+  width:var(--shell);margin-inline:auto;
+  height:68px;display:flex;align-items:center;gap:2rem;
+}
+.brand{
+  font-weight:800;font-size:.95rem;letter-spacing:-.02em;
+  font-variation-settings:'wdth' 92;
+  display:flex;align-items:center;gap:.55rem;
+}
+.brand .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--cyan);
+  box-shadow:0 0 10px var(--cyan);flex:none;
+}
+.nav-links{
+  display:flex;gap:1.6rem;margin-left:auto;list-style:none;
+  font-size:.86rem;color:var(--ink-2);font-weight:500;
+}
+.nav-links a{position:relative;padding-block:.35rem;transition:color .2s}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:0;height:1px;width:100%;
+  background:var(--cyan);scale:0 1;transform-origin:left;
+  transition:scale .3s var(--out);
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{scale:1 1}
+.nav-cta{
+  margin-left:1.4rem;padding:.58rem 1.1rem;
+  border:1px solid var(--line);border-radius:100px;
+  font-size:.84rem;font-weight:600;white-space:nowrap;
+  transition:border-color .25s,background .25s,color .25s;
+}
+.nav-cta:hover{border-color:var(--cyan);background:var(--cyan);color:#04262d}
+@media (max-width:880px){.nav-links{display:none}.nav-in{height:60px}}
+
+/* scroll progress */
+.prog{
+  position:fixed;top:0;left:0;height:2px;width:100%;z-index:calc(var(--z-nav) + 1);
+  background:var(--cyan);transform-origin:left;scale:0 1;
+  box-shadow:0 0 12px var(--cyan-glow);
+}
+
+/* ============================================================
+   AMBIENT CURVE  (shape traced from Gopal's real cumulative curve)
+   ============================================================ */
+.curve{
+  position:fixed;inset:0;z-index:var(--z-curve);pointer-events:none;
+  opacity:.5;
+}
+.curve svg{width:100%;height:100%}
+.curve path{
+  fill:none;stroke:var(--cyan);stroke-width:1.1;
+  stroke-dasharray:1 1;stroke-dashoffset:1;
+  filter:drop-shadow(0 0 14px var(--cyan-glow));
+}
+.glow-a,.glow-b{
+  position:fixed;border-radius:50%;pointer-events:none;z-index:var(--z-curve);
+  filter:blur(90px);opacity:.5;
+}
+.glow-a{width:44vw;height:44vw;top:-14vw;right:-10vw;background:radial-gradient(circle,rgba(34,211,238,.16),transparent 68%)}
+.glow-b{width:38vw;height:38vw;bottom:-12vw;left:-12vw;background:radial-gradient(circle,rgba(8,145,178,.14),transparent 70%)}
+
+.grain{
+  position:fixed;inset:0;z-index:var(--z-curve);pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+main,.nav,footer{position:relative;z-index:var(--z-base)}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  min-height:min(100dvh,820px);
+  display:flex;align-items:center;
+  padding-block:6.5rem 3.5rem;
+}
+/* NOTE: never set width here. `.shell` owns the width and a later
+   `width:100%` silently overrides it, which full-bleeds the hero. */
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;
+  gap:clamp(2.5rem,5vw,5rem);align-items:center;
+}
+.hero h1{margin-block:1.2rem 1.5rem}
+.hero h1 em{font-style:italic;color:var(--cyan)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2.2rem;align-items:center}
+
+.btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.92rem 1.5rem;border-radius:100px;
+  font-weight:700;font-size:.95rem;letter-spacing:-.01em;
+  transition:translate .18s var(--out),box-shadow .3s var(--out),background .25s;
+  will-change:transform;
+}
+.btn svg{width:17px;height:17px;transition:translate .3s var(--out)}
+.btn:hover svg{translate:3px 0}
+.btn-primary{background:var(--cyan);color:#04262d;box-shadow:0 6px 30px -8px var(--cyan)}
+.btn-primary:hover{box-shadow:0 12px 44px -8px var(--cyan);translate:0 -2px}
+.btn-primary:active{translate:0 0}
+.btn-ghost{border:1px solid var(--line);color:var(--ink-2)}
+.btn-ghost:hover{border-color:var(--ink-3);color:var(--ink)}
+
+/* hero readout: the whole page in one object */
+.readout{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(168deg,var(--surface-2),var(--surface));
+  overflow:hidden;position:relative;
+  box-shadow:0 40px 90px -50px #000;
+}
+.readout-top{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.85rem 1.15rem;border-bottom:1px solid var(--line-soft);
+  font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--ink-3);
+}
+.live{display:inline-flex;align-items:center;gap:.45rem;color:var(--cyan)}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--cyan);display:block}
+@media (prefers-reduced-motion:no-preference){
+  .live i{animation:beat 2.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--cyan-glow)}50%{opacity:.55;box-shadow:0 0 0 6px transparent}}
+}
+.readout-body{padding:clamp(1.3rem,2.4vw,1.9rem)}
+.ro-row{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.ro-when{font-family:var(--mono);font-size:.74rem;color:var(--ink-3);letter-spacing:.06em}
+.ro-val{font-family:var(--mono);font-weight:700;letter-spacing:-.04em;line-height:1}
+.ro-from .ro-val{font-size:clamp(1.5rem,3vw,2rem);color:var(--dead)}
+.ro-to .ro-val{font-size:clamp(2.6rem,6vw,3.9rem);color:var(--ink)}
+.ro-unit{font-family:var(--sans);font-size:.8rem;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.ro-spark{margin-block:1.1rem;height:74px;position:relative}
+.ro-spark svg{width:100%;height:100%;overflow:visible}
+.ro-spark .line{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--cyan-glow))}
+.ro-spark .fill{fill:url(#sparkFill);opacity:.9}
+.ro-foot{
+  display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  border-top:1px solid var(--line-soft);padding-top:1rem;margin-top:.3rem;
+  font-family:var(--mono);font-size:.7rem;color:var(--ink-3);
+}
+.chip-up{
+  color:var(--cyan);border:1px solid rgba(34,211,238,.3);
+  background:rgba(34,211,238,.07);border-radius:100px;padding:.18rem .55rem;
+  font-weight:500;
+}
+@media (max-width:960px){
+  .hero{min-height:0;padding-block:7.5rem 3rem}
+  .hero-grid{grid-template-columns:1fr;gap:2.75rem}
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+.marq{
+  border-block:1px solid var(--line-soft);
+  padding-block:1.15rem;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);
+}
+.marq-track{display:flex;width:max-content;gap:0}
+@media (prefers-reduced-motion:no-preference){
+  .marq-track{animation:slide 64s linear infinite}
+  .marq:hover .marq-track{animation-play-state:paused}
+}
+@keyframes slide{to{translate:-50% 0}}
+.marq-set{display:flex;align-items:center;gap:0;flex:none}
+.marq-set span{
+  font-family:var(--mono);font-size:.78rem;color:var(--ink-3);
+  letter-spacing:.04em;white-space:nowrap;padding-inline:1.5rem;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.marq-set span::after{content:'';width:3px;height:3px;border-radius:50%;background:var(--line);flex:none}
+
+/* ============================================================
+   SCOREBOARD  (hairline instrument row, not cards)
+   ============================================================ */
+.score{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border:1px solid var(--line-soft);border-radius:var(--r);
+  overflow:hidden;background:var(--surface);
+}
+.score-cell{
+  padding:clamp(1.5rem,2.6vw,2.2rem);
+  border-right:1px solid var(--line-soft);
+  position:relative;
+}
+.score-cell:last-child{border-right:0}
+.score-cell::before{
+  content:'';position:absolute;inset:auto 0 0 0;height:1px;
+  background:var(--cyan);scale:0 1;transform-origin:left;
+  transition:scale .7s var(--out);
+}
+.score-cell.in::before{scale:1 1}
+.score-cell:nth-child(2)::before{transition-delay:.1s}
+.score-cell:nth-child(3)::before{transition-delay:.2s}
+.score-cell:nth-child(4)::before{transition-delay:.3s}
+.score-n{
+  font-family:var(--mono);font-weight:700;
+  font-size:clamp(1.75rem,3.4vw,2.6rem);
+  letter-spacing:-.045em;line-height:1;color:var(--ink);
+}
+.score-n .suf{color:var(--cyan)}
+.score-l{margin-top:.6rem;font-size:.88rem;font-weight:600;color:var(--ink-2)}
+.score-s{margin-top:.2rem;font-family:var(--mono);font-size:.7rem;color:var(--ink-3)}
+.score--3{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){
+  .score{grid-template-columns:repeat(2,1fr)}
+  .score--3{grid-template-columns:1fr}
+  .score--3 .score-cell{border-right:0}
+  .score--3 .score-cell:not(:last-child){border-bottom:1px solid var(--line-soft)}
+  .score-cell:nth-child(2){border-right:0}
+  .score-cell:nth-child(-n+2){border-bottom:1px solid var(--line-soft)}
+}
+@media (max-width:460px){
+  .score{grid-template-columns:1fr}
+  .score-cell{border-right:0}
+  .score-cell:not(:last-child){border-bottom:1px solid var(--line-soft)}
+}
+
+/* ============================================================
+   CASE HEADERS
+   ============================================================ */
+.case-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(1.5rem,3vw,3rem);align-items:start;margin-bottom:3.5rem}
+.case-num{margin-top:.15em}
+.case-num{
+  font-family:var(--mono);font-size:clamp(3rem,7vw,5.5rem);font-weight:700;
+  line-height:.8;color:transparent;-webkit-text-stroke:1px var(--line);letter-spacing:-.05em;
+}
+.case-name{margin-block:.5rem .9rem}
+.case-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+.pill{
+  font-family:var(--mono);font-size:.71rem;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:100px;padding:.34rem .8rem;
+  background:var(--surface);
+}
+.pill b{color:var(--ink);font-weight:500}
+@media (max-width:700px){.case-head{grid-template-columns:1fr;gap:.5rem}}
+
+/* ============================================================
+   BEFORE / AFTER SCRUB
+   ============================================================ */
+.ba{margin-bottom:clamp(2rem,4vw,3.25rem)}
+.ba-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;margin-bottom:1rem;
+}
+.ba-title{font-size:1rem;font-weight:700;letter-spacing:-.015em}
+.ba-jump{display:flex;align-items:center;gap:.75rem;font-family:var(--mono);font-size:.8rem}
+.ba-jump .a{color:var(--dead)}
+.ba-jump .arw{color:var(--ink-3)}
+.ba-jump .b{color:var(--cyan);font-weight:700}
+
+/* 16/9 matches the source analytics captures (1.72 to 1.81), so the
+   right edge is not sliced mid-element. */
+.ba-stage{
+  position:relative;border:1px solid var(--line);border-radius:var(--r);
+  overflow:hidden;background:var(--surface);
+  aspect-ratio:16/9;touch-action:pan-y;
+}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}
+.ba-after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba-badge{
+  position:absolute;top:.85rem;z-index:3;
+  font-family:var(--mono);font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.3rem .6rem;border-radius:100px;backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+}
+.ba-badge.b4{left:.85rem;background:rgba(10,12,16,.78);color:var(--dead);border:1px solid var(--line)}
+.ba-badge.af{right:.85rem;background:rgba(34,211,238,.14);color:var(--cyan);border:1px solid rgba(34,211,238,.35)}
+.ba-handle{
+  position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;z-index:4;
+  background:var(--cyan);box-shadow:0 0 18px var(--cyan-glow);pointer-events:none;
+}
+.ba-knob{
+  position:absolute;top:50%;left:50%;translate:-50% -50%;
+  width:42px;height:42px;border-radius:50%;
+  background:var(--cyan);color:#04262d;
+  display:grid;place-items:center;
+  box-shadow:0 6px 26px -6px var(--cyan),0 0 0 5px rgba(34,211,238,.14);
+  transition:scale .2s var(--out);
+}
+.ba-stage:hover .ba-knob{scale:1.08}
+.ba-knob svg{width:20px;height:20px}
+.ba-range{
+  position:absolute;inset:0;z-index:5;width:100%;height:100%;
+  opacity:0;cursor:ew-resize;margin:0;
+}
+.ba-range:focus-visible + .ba-handle .ba-knob{outline:2px solid var(--ink);outline-offset:4px}
+.ba-note{
+  margin-top:.75rem;font-family:var(--mono);font-size:.76rem;color:var(--ink-3);
+  display:flex;align-items:center;gap:.45rem;
+}
+@media (max-width:700px){.ba-stage{aspect-ratio:4/3}}
+
+/* ============================================================
+   OUT-OF-NETWORK BAR
+   ============================================================ */
+.reach{
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(1.5rem,3vw,2.4rem);background:var(--surface);
+  display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center;
+}
+.reach-bar{margin-top:1.2rem;height:9px;border-radius:100px;background:var(--surface-2);overflow:hidden;display:flex}
+.reach-in{background:var(--ink-3);width:22%;transition:width 1.1s var(--out)}
+.reach-out{background:var(--cyan);width:78%;box-shadow:0 0 16px var(--cyan-glow);transition:width 1.1s var(--out)}
+.js .reach:not(.in) .reach-in,.js .reach:not(.in) .reach-out{width:0}
+.reach-key{display:flex;gap:1.5rem;margin-top:.9rem;font-family:var(--mono);font-size:.73rem;color:var(--ink-3);flex-wrap:wrap}
+.reach-key i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:.4rem}
+.reach-big{font-family:var(--mono);font-size:clamp(3rem,7vw,4.6rem);font-weight:700;color:var(--cyan);letter-spacing:-.05em;line-height:.9}
+@media (max-width:760px){.reach{grid-template-columns:1fr;gap:1.25rem}}
+
+/* ============================================================
+   EVIDENCE WALL
+   ============================================================ */
+/* align-items:start, otherwise every card stretches to the tallest in its
+   row and the short ones ship with dead space under the caption. */
+.wall{
+  display:grid;grid-template-columns:repeat(12,1fr);
+  gap:clamp(.9rem,1.6vw,1.35rem);
+  align-items:start;
+}
+.ev{
+  grid-column:span 4;
+  border:1px solid var(--line);border-radius:var(--r);overflow:hidden;
+  background:var(--surface);position:relative;
+  transition:border-color .3s,translate .4s var(--out);
+  will-change:transform;
+}
+.ev.wide{grid-column:span 6}
+.ev.tall{grid-column:span 6}
+.ev:hover{border-color:var(--cyan-deep);translate:0 -3px}
+.ev::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  transition:opacity .3s;
+  background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(34,211,238,.10),transparent 65%);
+}
+.ev:hover::after{opacity:1}
+.ev-shot{
+  width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;
+  background:var(--surface-2);
+  transition:scale .55s var(--out);
+}
+/* Evidence must never be cropped into unreadability. Square and portrait
+   captures are contained on a padded surface instead of sliced. */
+.ev--fit .ev-shot{
+  aspect-ratio:4/3;object-fit:contain;object-position:center;
+  padding:.9rem;background:var(--surface-2);
+}
+.ev.full{grid-column:span 12}
+.ev.full .ev-shot{aspect-ratio:2.16;object-position:left top}
+.ev--portrait .ev-shot{
+  aspect-ratio:3/4;object-fit:contain;object-position:center;
+  padding:.9rem;background:var(--surface-2);
+}
+.ev:hover .ev-shot{scale:1.025}
+.ev--fit:hover .ev-shot,.ev--portrait:hover .ev-shot{scale:1.01}
+.ev-cap{padding:1rem 1.15rem 1.15rem;border-top:1px solid var(--line-soft)}
+.ev-cap h4{margin-bottom:.3rem}
+.ev-cap p{font-family:var(--mono);font-size:.73rem;color:var(--ink-3);line-height:1.5}
+.ev-zoom{
+  position:absolute;top:.8rem;right:.8rem;z-index:2;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(10,12,16,.8);border:1px solid var(--line);
+  display:grid;place-items:center;opacity:0;
+  transition:opacity .25s,background .25s;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+}
+.ev:hover .ev-zoom,.ev:focus-within .ev-zoom{opacity:1}
+.ev-zoom svg{width:15px;height:15px;color:var(--cyan)}
+@media (max-width:1000px){.ev,.ev.wide,.ev.tall{grid-column:span 6}}
+@media (max-width:640px){.ev,.ev.wide,.ev.tall{grid-column:span 12}}
+
+/* ============================================================
+   QUOTE
+   ============================================================ */
+.quote{
+  border:1px solid var(--line);border-radius:var(--r);
+  background:linear-gradient(150deg,var(--surface-2),var(--surface));
+  padding:clamp(1.8rem,3.6vw,3rem);
+}
+.quote p{
+  font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:600;
+  letter-spacing:-.02em;line-height:1.4;text-wrap:balance;
+}
+.quote p b{color:var(--cyan);font-weight:600}
+.quote cite{
+  display:block;margin-top:1.1rem;font-style:normal;
+  font-family:var(--mono);font-size:.75rem;color:var(--ink-3);
+}
+
+/* ============================================================
+   INBOUND THREAD
+   ============================================================ */
+.thread{display:grid;gap:clamp(.9rem,1.6vw,1.2rem)}
+.msg{
+  display:grid;grid-template-columns:1fr 320px;gap:clamp(1.2rem,2.6vw,2.2rem);
+  border:1px solid var(--line);border-radius:var(--r);
+  background:var(--surface);overflow:hidden;
+  transition:border-color .3s;
+}
+.msg:hover{border-color:var(--cyan-deep)}
+.msg-body{padding:clamp(1.4rem,2.6vw,2rem);display:flex;flex-direction:column;justify-content:center}
+.msg-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.9rem}
+.msg-date{font-family:var(--mono);font-size:.7rem;color:var(--cyan);letter-spacing:.08em}
+.msg-role{font-family:var(--mono);font-size:.7rem;color:var(--ink-3)}
+.msg-q{font-size:clamp(1rem,1.7vw,1.2rem);font-weight:600;letter-spacing:-.015em;line-height:1.45;text-wrap:pretty}
+.msg-who{margin-top:.9rem;font-size:.85rem;color:var(--ink-2);font-weight:600}
+/* Contain, never cover: several of these are portrait phone captures and a
+   landscape crop would show only the status bar. The quote carries the
+   message, the thumbnail corroborates it, the lightbox has the detail. */
+.msg-shot{
+  position:relative;background:var(--surface-2);
+  border-left:1px solid var(--line-soft);
+  padding:.9rem;cursor:zoom-in;
+  display:grid;place-items:center;
+}
+.msg-shot img{
+  width:100%;height:100%;max-height:clamp(200px,22vw,260px);
+  object-fit:contain;object-position:center;
+  border-radius:var(--r-sm);
+  transition:scale .4s var(--out);
+}
+.msg-shot:hover img{scale:1.03}
+.msg-shot::after{
+  content:'Click to read';position:absolute;bottom:.7rem;right:.7rem;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;
+  color:var(--ink-3);background:rgba(10,12,16,.85);
+  padding:.22rem .5rem;border-radius:100px;border:1px solid var(--line);
+  opacity:0;transition:opacity .25s;
+}
+.msg-shot:hover::after,.msg-shot:focus-visible::after{opacity:1}
+@media (max-width:820px){
+  .msg{grid-template-columns:1fr}
+  .msg-shot{border-left:0;border-top:1px solid var(--line-soft)}
+  .msg-shot img{max-height:300px}
+}
+
+/* ============================================================
+   TIMELINE (horizontal)
+   ============================================================ */
+/* Full-bleed past the shell so the overflow reads as "more this way"
+   instead of a card clipped mid-word at the container edge. */
+.tl-wrap{
+  position:relative;
+  margin-inline:calc(50% - 50vw);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 92%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 3%,#000 92%,transparent 100%);
+}
+/* No scroll-snap: it auto-scrolls past the leading padding on load and
+   clips the first card. Plain overflow scroll behaves. */
+.tl{
+  display:flex;gap:clamp(1rem,2vw,1.5rem);
+  overflow-x:auto;
+  padding-bottom:1.5rem;
+  padding-inline:calc(50vw - min(1240px, 100vw - clamp(2rem,7vw,7rem))/2);
+  scroll-padding-inline:calc(50vw - min(1240px, 100vw - clamp(2rem,7vw,7rem))/2);
+  scrollbar-width:thin;scrollbar-color:var(--line) transparent;
+}
+.tl::-webkit-scrollbar{height:5px}
+.tl::-webkit-scrollbar-track{background:var(--line-soft);border-radius:100px}
+.tl::-webkit-scrollbar-thumb{background:var(--cyan-deep);border-radius:100px}
+.tl-item{
+  flex:0 0 clamp(240px,26vw,310px);
+  border-top:1px solid var(--line);padding-top:1.3rem;position:relative;
+}
+.tl-item::before{
+  content:'';position:absolute;top:-4px;left:0;width:7px;height:7px;
+  border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);
+}
+.tl-when{font-family:var(--mono);font-size:.71rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase}
+.tl-item h4{margin-block:.55rem .5rem}
+.tl-item p{font-size:.88rem;color:var(--ink-2);line-height:1.55}
+
+/* ============================================================
+   METHOD
+   ============================================================ */
+.layers{display:grid;gap:0;border-top:1px solid var(--line-soft)}
+.layer{
+  display:grid;grid-template-columns:auto 1fr 1.1fr;
+  gap:clamp(1.2rem,3.5vw,3.5rem);align-items:start;
+  padding-block:clamp(2rem,4vw,3rem);
+  border-bottom:1px solid var(--line-soft);
+  transition:background .35s;
+}
+.layer:hover{background:linear-gradient(90deg,rgba(34,211,238,.03),transparent 70%)}
+.layer-n{
+  font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--cyan);
+  letter-spacing:.1em;padding-top:.35rem;
+}
+.layer h3{margin-bottom:.55rem}
+.layer-when{font-family:var(--mono);font-size:.72rem;color:var(--ink-3);margin-top:.7rem}
+.layer ul{list-style:none;display:grid;gap:.65rem}
+.layer li{
+  font-size:.92rem;color:var(--ink-2);line-height:1.5;
+  padding-left:1.4rem;position:relative;
+}
+.layer li::before{
+  content:'';position:absolute;left:0;top:.6em;
+  width:7px;height:1px;background:var(--cyan);
+}
+@media (max-width:880px){.layer{grid-template-columns:auto 1fr;gap:1rem 1.5rem}.layer ul{grid-column:1/-1;margin-top:.5rem}}
+
+/* ============================================================
+   ICP
+   ============================================================ */
+.icp{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2vw,1.5rem)}
+.icp-card{
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(1.5rem,2.8vw,2.2rem);background:var(--surface);
+  transition:border-color .3s,translate .4s var(--out);
+}
+.icp-card:nth-child(even){translate:0 clamp(0px,2vw,28px)}
+.icp-card:hover{border-color:var(--cyan-deep)}
+.icp-card h4{margin-bottom:.9rem;font-size:1.12rem}
+.icp-p{font-size:.92rem;color:var(--ink-3);line-height:1.55;padding-bottom:.9rem;margin-bottom:.9rem;border-bottom:1px solid var(--line-soft)}
+.icp-o{font-size:.92rem;color:var(--ink-2);line-height:1.55}
+.icp-o b{color:var(--cyan);font-weight:600}
+@media (max-width:760px){.icp{grid-template-columns:1fr}.icp-card:nth-child(even){translate:none}}
+
+/* ============================================================
+   CTA
+   ============================================================ */
+.cta{
+  position:relative;overflow:hidden;text-align:center;
+  border-top:1px solid var(--line-soft);
+  background:
+    radial-gradient(900px 420px at 50% 0%,rgba(34,211,238,.14),transparent 70%),
+    linear-gradient(180deg,var(--surface),var(--bg));
+}
+.cta h2{margin-bottom:1.2rem}
+.cta h2 em{font-style:italic;color:var(--cyan)}
+.cta .lede{margin-inline:auto}
+.cta-actions{display:flex;justify-content:center;margin-top:2.2rem}
+.cta-fine{margin-top:1.6rem;font-family:var(--mono);font-size:.74rem;color:var(--ink-3)}
+
+/* ============================================================
    FOOTER
-   ═══════════════════════════════════════════ */
-.footer {
-  padding: 3rem 0;
-  border-top: 1px solid var(--glass-border);
-  text-align: center;
-}
+   ============================================================ */
+footer{border-top:1px solid var(--line-soft);padding-block:3rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between}
+.foot p{font-family:var(--mono);font-size:.75rem;color:var(--ink-3)}
+.foot .brand{font-family:var(--sans)}
 
-.footer p {
-  font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.footer .footer-brand {
-  font-family: var(--mono);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-/* ═══════════════════════════════════════════
-   DIVIDER
-   ═══════════════════════════════════════════ */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
-  margin: 0;
-}
-
-/* ═══════════════════════════════════════════
+/* ============================================================
    LIGHTBOX
-   ═══════════════════════════════════════════ */
-.lightbox {
-  display: none;
-  position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.92);
-  backdrop-filter: blur(20px);
-  z-index: 10000;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  cursor: zoom-out;
+   ============================================================ */
+.lb{
+  position:fixed;inset:0;z-index:var(--z-modal);
+  display:grid;place-items:center;padding:clamp(1rem,4vw,3rem);
+  background:rgba(6,8,11,.93);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:0;visibility:hidden;transition:opacity .3s var(--out),visibility .3s;
 }
-
-.lightbox.active {
-  display: flex;
-  animation: fade-in 0.3s ease;
+.lb.open{opacity:1;visibility:visible}
+.lb img{
+  max-width:100%;max-height:82vh;border-radius:var(--r);
+  border:1px solid var(--line);
+  scale:.97;transition:scale .35s var(--out);
+  box-shadow:0 40px 120px -40px #000;
 }
-
-.lightbox img {
-  max-width: 90vw;
-  max-height: 90vh;
-  object-fit: contain;
-  border-radius: 12px;
-  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+.lb.open img{scale:1}
+.lb-cap{margin-top:1rem;font-family:var(--mono);font-size:.78rem;color:var(--ink-2);text-align:center;max-width:60ch}
+.lb-x{
+  position:absolute;top:clamp(1rem,3vw,2rem);right:clamp(1rem,3vw,2rem);
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);
+  display:grid;place-items:center;transition:border-color .25s,background .25s;
 }
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-/* ═══════════════════════════════════════════
-   QUOTE / CALLOUT
-   ═══════════════════════════════════════════ */
-.callout {
-  background: var(--gradient-glow);
-  border: 1px solid rgba(0,212,255,0.1);
-  border-radius: 16px;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
-  margin: 3rem 0;
-  position: relative;
-}
-
-.callout::before {
-  content: '"';
-  font-family: var(--serif);
-  font-size: 4rem;
-  line-height: 1;
-  color: var(--accent-cyan);
-  opacity: 0.3;
-  position: absolute;
-  top: 0.5rem;
-  left: 1.5rem;
-}
-
-.callout p {
-  font-family: var(--serif);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
-  font-style: italic;
-  line-height: 1.6;
-  color: var(--text-primary);
-  padding-left: 2rem;
-}
-
-.callout cite {
-  display: block;
-  font-style: normal;
-  font-family: var(--sans);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 1rem;
-  padding-left: 2rem;
-}
-
-/* ═══════════════════════════════════════════
-   TIMELINE
-   ═══════════════════════════════════════════ */
-.timeline {
-  position: relative;
-  padding-left: 2rem;
-  margin: 2rem 0;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), transparent);
-}
-
-.timeline-item {
-  position: relative;
-  padding-bottom: 2rem;
-}
-
-.timeline-item::before {
-  content: '';
-  position: absolute;
-  left: -2rem;
-  top: 0.4rem;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--accent-cyan);
-  box-shadow: 0 0 10px rgba(0,212,255,0.4);
-  transform: translateX(-4px);
-}
-
-.timeline-date {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--accent-cyan);
-  margin-bottom: 0.35rem;
-}
-
-.timeline-title {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 0.25rem;
-}
-
-.timeline-desc {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* ═══════════════════════════════════════════
-   SECTION HEADERS
-   ═══════════════════════════════════════════ */
-.section-header {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
-}
-
-.section-header h2 {
-  font-family: var(--serif);
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
-  font-weight: 400;
-  line-height: 1.1;
-  margin-top: 0.75rem;
-}
-
-.section-header .section-sub {
-  font-size: clamp(0.9rem, 1.3vw, 1.05rem);
-  color: var(--text-secondary);
-  max-width: 600px;
-  line-height: 1.6;
-  margin-top: 1rem;
-}
-
-/* ═══════════════════════════════════════════
-   HIGHLIGHT ROW (for key screenshots)
-   ═══════════════════════════════════════════ */
-.highlight-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
-
-@media (max-width: 700px) {
-  .highlight-row { grid-template-columns: 1fr; }
-}
-
-.highlight-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: all 0.4s var(--ease-out-expo);
-}
-
-.highlight-card:hover {
-  border-color: rgba(0,212,255,0.15);
-  transform: translateY(-2px);
-}
-
-.highlight-card img {
-  width: 100%;
-  height: auto;
-}
-
-.highlight-info {
-  padding: 1.25rem 1.5rem;
-}
-
-.highlight-info h4 {
-  font-size: 1.05rem;
-  font-weight: 700;
-  margin-bottom: 0.3rem;
-}
-
-.highlight-info p {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-/* ═══════════════════════════════════════════
-   RESPONSIVE — TABLET (max 1024px)
-   ═══════════════════════════════════════════ */
-@media (max-width: 1024px) {
-  .hero-stats { gap: 2rem; }
-  .system-layers { grid-template-columns: 1fr; gap: 1.25rem; }
-  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
-  .highlight-row { grid-template-columns: 1fr; }
-  .leads-grid { grid-template-columns: 1fr; }
-  .icp-grid { grid-template-columns: 1fr; }
-  .case-metrics { grid-template-columns: 1fr; }
-  .before-after { grid-template-columns: 1fr; }
-  .screenshot-gallery { grid-template-columns: repeat(2, 1fr); }
-}
-
-/* ═══════════════════════════════════════════
-   RESPONSIVE — MOBILE (max 600px)
-   ═══════════════════════════════════════════ */
-@media (max-width: 600px) {
-  .container { padding: 0 1.25rem; }
-  .section-pad { padding: clamp(2.5rem, 8vh, 4rem) 0; }
-
-  /* Nav */
-  .nav-inner { padding: 0 1.25rem; }
-  .nav-logo { font-size: 0.7rem; }
-  .nav-cta { padding: 0.5rem 1rem; font-size: 0.65rem; }
-
-  /* Hero */
-  .hero { min-height: 90vh; padding-top: 5rem; }
-  .hero h1 { font-size: clamp(2rem, 8vw, 3rem); }
-  .hero-sub { font-size: 0.95rem; }
-  .hero-eyebrow { font-size: 0.7rem !important; letter-spacing: 0.2em !important; }
-  .hero-stats { flex-direction: column; gap: 1.25rem; }
-  .hero-stat-number { font-size: 2rem; }
-  .hero-stat-label { font-size: 0.72rem; }
-  .scroll-indicator { display: none; }
-
-  /* Proof bar */
-  .proof-scroll .company { font-size: 0.6rem; }
-
-  /* Metrics */
-  .metrics-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .metric-number { font-size: 2rem; }
-  .metric-label { font-size: 0.72rem; }
-
-  /* Case studies */
-  .case-client-name { font-size: clamp(1.8rem, 7vw, 2.5rem); }
-  .case-tagline { font-size: 0.9rem; }
-  .case-meta { flex-direction: column; gap: 0.5rem; }
-  .case-metrics { grid-template-columns: 1fr; gap: 1rem; }
-  .case-metric-value { font-size: 1.5rem; }
-
-  /* Before/After */
-  .before-after { grid-template-columns: 1fr; gap: 1rem; }
-  .ba-header { padding: 0.75rem 1rem; flex-wrap: wrap; }
-  .ba-stat { padding: 0.75rem 1rem; }
-  .ba-stat-value { font-size: 1.1rem; }
-  .ba-stat-label { font-size: 0.78rem; }
-
-  /* Screenshots */
-  .screenshot-gallery { grid-template-columns: 1fr; gap: 1rem; }
-  .ss-card img { aspect-ratio: auto; }
-
-  /* Highlight rows */
-  .highlight-row { grid-template-columns: 1fr; gap: 1rem; }
-
-  /* Leads */
-  .leads-grid { grid-template-columns: 1fr; gap: 1rem; }
-  .lead-card-body h4 { font-size: 0.95rem; }
-
-  /* Timeline */
-  .timeline { padding-left: 1.5rem; }
-
-  /* Section headers */
-  .section-header h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
-  .section-header .section-sub { font-size: 0.88rem; }
-
-  /* Callout */
-  .callout { padding: 1.25rem; }
-  .callout p { font-size: 1rem; padding-left: 1.5rem; }
-  .callout::before { font-size: 3rem; left: 0.75rem; }
-
-  /* System layers */
-  .system-layers { grid-template-columns: 1fr; gap: 1rem; }
-  .layer-card h3 { font-size: 1.3rem; }
-
-  /* ICP */
-  .icp-grid { grid-template-columns: 1fr; gap: 1rem; }
-
-  /* Companies */
-  .companies-grid { gap: 0.4rem; }
-  .company-chip { font-size: 0.6rem; padding: 0.4rem 0.75rem; }
-
-  /* CTA */
-  .cta-section h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
-  .cta-button { padding: 0.9rem 2rem; font-size: 0.88rem; }
-  .cta-sub { font-size: 0.9rem; }
-
-  /* Lightbox */
-  .lightbox { padding: 1rem; }
-  .lightbox img { max-width: 95vw; max-height: 85vh; border-radius: 8px; }
-}
-
-/* ═══════════════════════════════════════════
-   RESPONSIVE — SMALL MOBILE (max 380px)
-   ═══════════════════════════════════════════ */
-@media (max-width: 380px) {
-  .container { padding: 0 1rem; }
-  .hero h1 { font-size: 1.8rem; }
-  .hero-stat-number { font-size: 1.6rem; }
-  .metric-number { font-size: 1.6rem; }
-  .case-client-name { font-size: 1.6rem; }
-  .case-metric-value { font-size: 1.3rem; }
-  .section-header h2 { font-size: 1.4rem; }
-  .nav-logo { font-size: 0.6rem; }
-  .nav-cta { font-size: 0.6rem; padding: 0.4rem 0.8rem; }
-  .company-chip { font-size: 0.55rem; padding: 0.3rem 0.6rem; }
-}
+.lb-x:hover{border-color:var(--cyan);background:var(--surface-2)}
+.lb-x svg{width:18px;height:18px}
 </style>
 </head>
-<body>
 
-<!-- ═══════════════════════════════════════════
-     NAVIGATION
-     ═══════════════════════════════════════════ -->
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="glow-a" aria-hidden="true"></div>
+<div class="glow-b" aria-hidden="true"></div>
+<div class="curve" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+    <path id="ambientCurve" d="M-40 812 L150 806 L232 470 L300 452 L392 356 L520 322 L680 300 L820 276 L980 250 L1120 236 L1230 150 L1480 128"/>
+  </svg>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ══════════════ NAV ══════════════ -->
 <nav class="nav" id="nav">
-  <div class="nav-inner">
-    <div class="nav-logo">Forbidden <span>Linker</span></div>
+  <div class="nav-in">
+    <a href="#" class="brand"><span class="dot"></span>Forbidden Linker</a>
     <ul class="nav-links">
       <li><a href="#results">Results</a></li>
       <li><a href="#gopal">Gopal</a></li>
       <li><a href="#jay">Jay</a></li>
       <li><a href="#arkesh">Arkesh</a></li>
-      <li><a href="#system">System</a></li>
+      <li><a href="#method">Method</a></li>
     </ul>
-    <a href="#cta" class="nav-cta">Book a Call</a>
+    <a href="#contact" class="nav-cta">Get a free diagnostic</a>
   </div>
 </nav>
 
-<!-- ═══════════════════════════════════════════
-     HERO
-     ═══════════════════════════════════════════ -->
-<section class="hero" id="hero">
-  <div class="hero-bg">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="hero-grid-lines"></div>
-  </div>
-  <div class="container hero-content">
-    <div class="hero-eyebrow reveal" style="font-size:clamp(0.85rem,1.5vw,1.1rem);font-weight:800;letter-spacing:0.3em;">Client Results Playbook</div>
-    <h1 class="reveal reveal-delay-1">I build LinkedIn systems that<br>generate <em>inbound leads</em></h1>
-    <p class="hero-sub reveal reveal-delay-2">Not followers. Not impressions. Real inbound messages from qualified prospects who want to work with my clients.</p>
-    <div class="hero-stats reveal reveal-delay-3">
-      <div class="hero-stat">
-        <div class="hero-stat-number" data-target="53571" data-suffix="+">0</div>
-        <div class="hero-stat-label">Total Impressions Generated</div>
+<main id="main">
+
+<!-- ══════════════ HERO ══════════════ -->
+<header class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <p class="tag rv">Client Results</p>
+      <h1 class="wipe">
+        <span><i>I rebuild LinkedIn</i></span>
+        <span><i>profiles into</i></span>
+        <span><i><em>inbound pipelines.</em></i></span>
+      </h1>
+      <p class="lede rv rv-d2">Three clients over six months. Every number on this page is a screenshot from the client's own LinkedIn analytics, not a claim you're asked to take on faith.</p>
+      <div class="hero-actions rv rv-d3">
+        <a href="#contact" class="btn btn-primary">
+          Get a free diagnostic
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#gopal" class="btn btn-ghost">Read the case studies</a>
       </div>
-      <div class="hero-stat">
-        <div class="hero-stat-number" data-target="123216">0</div>
-        <div class="hero-stat-label">Peak Profile Appearances / Week</div>
+    </div>
+
+    <div class="readout rv rv-d2">
+      <div class="readout-top">
+        <span>Gopal Sabhadiya · impressions</span>
+        <span class="live"><i></i>verified</span>
       </div>
-      <div class="hero-stat">
-        <div class="hero-stat-number" data-target="15" data-suffix="">0</div>
-        <div class="hero-stat-label">Paying Clients for One Profile</div>
+      <div class="readout-body">
+        <div class="ro-row ro-from">
+          <span class="ro-when">FEB 4 2026</span>
+          <span class="ro-val">7</span>
+        </div>
+
+        <div class="ro-spark">
+          <svg viewBox="0 0 380 74" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#22d3ee" stop-opacity=".28"/>
+                <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Shape traced from the real cumulative-impressions chart:
+                 flat to Feb 18, hard step at the first post, steady climb, late lift. -->
+            <path class="fill" id="sparkFillPath" d="M0 72 L30 72 L42 47 L72 37 L127 30 L180 25 L250 20 L310 15 L345 13 L380 4 L380 74 L0 74 Z"/>
+            <path class="line" id="sparkLine" d="M0 72 L30 72 L42 47 L72 37 L127 30 L180 25 L250 20 L310 15 L345 13 L380 4"/>
+          </svg>
+        </div>
+
+        <div class="ro-row ro-to">
+          <span class="ro-when">AUG 1 2026</span>
+          <span class="ro-val" data-count="81581">81,581</span>
+        </div>
+
+        <div class="ro-foot">
+          <span class="chip-up">+3,585%</span>
+          <span>vs prior 179 days</span>
+        </div>
       </div>
     </div>
   </div>
-  <div class="scroll-indicator">
-    scroll
-    <div class="line"></div>
-  </div>
-</section>
+</header>
 
-<!-- ═══════════════════════════════════════════
-     COMPANY PROOF BAR
-     ═══════════════════════════════════════════ -->
-<div class="proof-bar">
-  <div class="proof-scroll">
-    <span class="company">JPMorgan Chase</span><span class="dot"></span>
-    <span class="company">Amazon</span><span class="dot"></span>
-    <span class="company">Citi</span><span class="dot"></span>
-    <span class="company">Accenture</span><span class="dot"></span>
-    <span class="company">Deloitte</span><span class="dot"></span>
-    <span class="company">Infosys</span><span class="dot"></span>
-    <span class="company">TCS</span><span class="dot"></span>
-    <span class="company">Standard Chartered</span><span class="dot"></span>
-    <span class="company">Morgan Stanley</span><span class="dot"></span>
-    <span class="company">HCLTech</span><span class="dot"></span>
-    <span class="company">Publicis Sapient</span><span class="dot"></span>
-    <span class="company">Cognizant</span><span class="dot"></span>
-    <span class="company">UBS</span><span class="dot"></span>
-    <span class="company">NXP Semiconductors</span><span class="dot"></span>
-    <span class="company">Agoda</span><span class="dot"></span>
-    <span class="company">A.Team (Silicon Valley)</span><span class="dot"></span>
-    <!-- Duplicate for seamless loop -->
-    <span class="company">JPMorgan Chase</span><span class="dot"></span>
-    <span class="company">Amazon</span><span class="dot"></span>
-    <span class="company">Citi</span><span class="dot"></span>
-    <span class="company">Accenture</span><span class="dot"></span>
-    <span class="company">Deloitte</span><span class="dot"></span>
-    <span class="company">Infosys</span><span class="dot"></span>
-    <span class="company">TCS</span><span class="dot"></span>
-    <span class="company">Standard Chartered</span><span class="dot"></span>
-    <span class="company">Morgan Stanley</span><span class="dot"></span>
-    <span class="company">HCLTech</span><span class="dot"></span>
-    <span class="company">Publicis Sapient</span><span class="dot"></span>
-    <span class="company">Cognizant</span><span class="dot"></span>
-    <span class="company">UBS</span><span class="dot"></span>
-    <span class="company">NXP Semiconductors</span><span class="dot"></span>
-    <span class="company">Agoda</span><span class="dot"></span>
-    <span class="company">A.Team (Silicon Valley)</span><span class="dot"></span>
+<!-- ══════════════ MARQUEE ══════════════ -->
+<div class="marq" aria-label="Companies whose recruiters viewed our clients' profiles">
+  <div class="marq-track">
+    <div class="marq-set">
+      <span>JPMorgan Chase</span><span>Amazon</span><span>Citi</span><span>Agoda</span><span>Accenture</span><span>Deloitte</span><span>Infosys</span><span>TCS</span><span>Morgan Stanley</span><span>HCLTech</span><span>Publicis Sapient</span><span>Cognizant</span><span>UBS</span><span>NXP Semiconductors</span><span>Standard Chartered</span><span>A.Team</span><span>GlobalLogic</span><span>Capgemini</span>
+    </div>
+    <div class="marq-set" aria-hidden="true">
+      <span>JPMorgan Chase</span><span>Amazon</span><span>Citi</span><span>Agoda</span><span>Accenture</span><span>Deloitte</span><span>Infosys</span><span>TCS</span><span>Morgan Stanley</span><span>HCLTech</span><span>Publicis Sapient</span><span>Cognizant</span><span>UBS</span><span>NXP Semiconductors</span><span>Standard Chartered</span><span>A.Team</span><span>GlobalLogic</span><span>Capgemini</span>
+    </div>
   </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     AGGREGATE METRICS
-     ═══════════════════════════════════════════ -->
-<section class="metrics-section section-pad" id="results">
-  <div class="container">
-    <div class="section-header reveal">
-      <span class="label">Aggregate Results</span>
-      <h2>Numbers that matter.<br><span class="gradient-text">Not vanity metrics.</span></h2>
-    </div>
-    <div class="metrics-grid">
-      <div class="metric-card reveal reveal-delay-1">
-        <div class="metric-number"><span data-target="53571" class="counter">0</span><span class="metric-suffix">+</span></div>
-        <div class="metric-label">Impressions Generated</div>
-        <div class="metric-sub">+18,499% vs prior period</div>
+<!-- ══════════════ SCOREBOARD ══════════════ -->
+<section class="section" id="results">
+  <div class="shell">
+    <h2 class="rv" style="max-width:18ch;margin-bottom:1rem">Six months on one profile.</h2>
+    <p class="lede rv rv-d1" style="margin-bottom:3rem">Gopal Sabhadiya, a senior backend architect with 634 followers and no strategy. These are his LinkedIn analytics for February 4 to August 1, 2026.</p>
+
+    <div class="score" id="score">
+      <div class="score-cell">
+        <div class="score-n" data-count="81581">81,581</div>
+        <div class="score-l">Impressions</div>
+        <div class="score-s">from 7</div>
       </div>
-      <div class="metric-card reveal reveal-delay-2">
-        <div class="metric-number"><span data-target="123216" class="counter">0</span></div>
-        <div class="metric-label">Profile Appearances / Week</div>
-        <div class="metric-sub">From 341 baseline</div>
+      <div class="score-cell">
+        <div class="score-n" data-count="37641">37,641</div>
+        <div class="score-l">Members reached</div>
+        <div class="score-s">78% outside his network</div>
       </div>
-      <div class="metric-card reveal reveal-delay-3">
-        <div class="metric-number"><span data-target="5" class="counter">0</span><span class="metric-suffix">+</span></div>
-        <div class="metric-label">Inbound Leads Generated</div>
-        <div class="metric-sub">Belgium, UK, Silicon Valley, India</div>
+      <div class="score-cell">
+        <div class="score-n" data-count="1188">1,188</div>
+        <div class="score-l">Engagements</div>
+        <div class="score-s">from 0</div>
       </div>
-      <div class="metric-card reveal reveal-delay-4">
-        <div class="metric-number"><span data-target="3" class="counter">0</span></div>
-        <div class="metric-label">Clients Transformed</div>
-        <div class="metric-sub">Developer, Tech Lead, Freelancer</div>
+      <div class="score-cell">
+        <div class="score-n" data-count="1509">1,509</div>
+        <div class="score-l">Followers</div>
+        <div class="score-s">1,134 gained</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ═══════════════════════════════════════════
-     CASE STUDY 1: GOPAL
-     ═══════════════════════════════════════════ -->
-<section class="case-study section-pad" id="gopal">
-  <div class="container">
-    <div class="case-header reveal">
-      <span class="label">Case Study 01</span>
-      <h2 class="case-client-name">Gopal Sabhadiya</h2>
-      <p class="case-tagline">Senior Backend Architect. 8 years experience. Invisible on LinkedIn with 634 followers and zero strategy. We turned his profile into a lead machine that attracted JPMorgan, Amazon, Agoda, and Silicon Valley startups.</p>
-      <div class="case-meta">
-        <div class="case-meta-item"><strong>Timeline:</strong> 8 weeks</div>
-        <div class="case-meta-item"><strong>Role:</strong> Backend Architect, Toptal Top 3%</div>
-        <div class="case-meta-item"><strong>Starting Followers:</strong> 634</div>
-      </div>
-    </div>
-
-    <!-- Key Metrics -->
-    <div class="case-metrics reveal">
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="53571" class="counter">0</span></div>
-        <div class="case-metric-label">Total Content Impressions</div>
-        <div class="case-metric-change">+18,499.2% vs prior 61 days</div>
-      </div>
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="123216" class="counter">0</span></div>
-        <div class="case-metric-label">Profile Appearances / Week</div>
-        <div class="case-metric-change">From 341 — that's a 254x increase</div>
-      </div>
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="1110" class="counter">0</span></div>
-        <div class="case-metric-label">Profile Viewers (90 Days)</div>
-        <div class="case-metric-change">+2,900% from 37 baseline</div>
-      </div>
-    </div>
-
-    <!-- Before / After: Impressions -->
-    <div class="before-after reveal">
-      <div class="ba-card">
-        <div class="ba-header">
-          <span class="ba-badge before">Before</span>
-          <span class="ba-title">Content Performance — Starting Point</span>
-        </div>
-        <div class="ba-image">
-          <img src="Leads generated by me/Gopal's results/Content performance Before.png" alt="Gopal content performance before — 7 impressions baseline on Jan 23" loading="lazy">
-        </div>
-        <div class="ba-stat">
-          <span class="ba-stat-label">Impressions on Jan 23</span>
-          <span class="ba-stat-value red">7</span>
-        </div>
-      </div>
-      <div class="ba-card">
-        <div class="ba-header">
-          <span class="ba-badge after">After</span>
-          <span class="ba-title">Content Performance — 11 Weeks Later</span>
-        </div>
-        <div class="ba-image">
-          <img src="Leads generated by me/Gopal's results/Content performance 53571.png" alt="Gopal content performance after — 53,571 impressions" loading="lazy">
-        </div>
-        <div class="ba-stat">
-          <span class="ba-stat-label">Impressions by April 11</span>
-          <span class="ba-stat-value green">53,571</span>
+<!-- ══════════════ CASE 01 · GOPAL ══════════════ -->
+<section class="section" id="gopal" style="padding-top:0">
+  <div class="shell">
+    <div class="case-head rv">
+      <div class="case-num">01</div>
+      <div>
+        <h2 class="case-name">Gopal Sabhadiya</h2>
+        <p class="lede">Eight years of senior backend work, invisible on the platform where his next contract was already looking. We rebuilt the profile on February 4 and ran content and comments from there.</p>
+        <div class="case-meta">
+          <span class="pill">Role <b>Senior Backend Architect</b></span>
+          <span class="pill">Window <b>Feb 4 to Aug 1, 2026</b></span>
+          <span class="pill">Start <b>634 followers</b></span>
+          <span class="pill">Toptal <b>Top 3%</b></span>
         </div>
       </div>
     </div>
 
-    <!-- Before / After: Engagements -->
-    <div class="before-after reveal">
-      <div class="ba-card">
-        <div class="ba-header">
-          <span class="ba-badge before">Before</span>
-          <span class="ba-title">Post Engagements — Starting at Zero</span>
-        </div>
-        <div class="ba-image">
-          <img src="Leads generated by me/Gopal's results/Posts Engagements Before.png" alt="Gopal post engagements before — 0 engagements on Jan 23" loading="lazy">
-        </div>
-        <div class="ba-stat">
-          <span class="ba-stat-label">Engagements on Jan 23</span>
-          <span class="ba-stat-value red">0</span>
-        </div>
+    <!-- SCRUB 1 -->
+    <div class="ba rv">
+      <div class="ba-bar">
+        <span class="ba-title">Content impressions</span>
+        <span class="ba-jump mono"><span class="a">7</span><span class="arw">to</span><span class="b">81,581</span></span>
       </div>
-      <div class="ba-card">
-        <div class="ba-header">
-          <span class="ba-badge after">After</span>
-          <span class="ba-title">Post Engagements — 8 Weeks Later</span>
-        </div>
-        <div class="ba-image">
-          <img src="Leads generated by me/Gopal's results/Post Engagements After.png" alt="Gopal post engagements after — 440 engagements" loading="lazy">
-        </div>
-        <div class="ba-stat">
-          <span class="ba-stat-label">Total Engagements</span>
-          <span class="ba-stat-value green">440</span>
-        </div>
+      <div class="ba-stage">
+        <img class="ba-img" loading="lazy" decoding="async" src="assets/gopal/impressions-before.webp" alt="Gopal's LinkedIn content analytics on February 4, 2026, showing 7 cumulative impressions" decoding="async">
+        <img class="ba-img ba-after" src="assets/gopal/impressions-after.webp" alt="Gopal's LinkedIn content analytics on August 1, 2026, showing 81,581 cumulative impressions, up 3,585 percent" loading="lazy" decoding="async">
+        <span class="ba-badge b4">Feb 4</span>
+        <span class="ba-badge af">Aug 1</span>
+        <input class="ba-range" type="range" min="0" max="100" value="42" aria-label="Reveal Gopal's impressions after, drag or use arrow keys">
+        <div class="ba-handle"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
       </div>
+      <p class="ba-note">Drag the handle. Both screenshots are the same analytics view, 179 days apart.</p>
     </div>
 
-    <!-- Post 1 Deep Dive -->
-    <div class="callout reveal">
-      <p>His first-ever LinkedIn post hit 28,784 impressions, 104 reactions, and 45 saves — on an account with just 654 followers. That single post drove 344 profile views and 55 new followers.</p>
-      <cite>Post 1 — "3 AM. Production Down. $50M Payment System."</cite>
+    <!-- SCRUB 2 -->
+    <div class="ba rv">
+      <div class="ba-bar">
+        <span class="ba-title">Post engagements</span>
+        <span class="ba-jump mono"><span class="a">0</span><span class="arw">to</span><span class="b">1,188</span></span>
+      </div>
+      <div class="ba-stage">
+        <img class="ba-img" loading="lazy" decoding="async" src="assets/gopal/engagements-before.webp" alt="Gopal's LinkedIn engagement analytics on February 4, 2026, showing 0 engagements" decoding="async">
+        <img class="ba-img ba-after" src="assets/gopal/engagements-after.webp" alt="Gopal's LinkedIn engagement analytics on August 1, 2026, showing 1,188 engagements, up 5,300 percent" loading="lazy" decoding="async">
+        <span class="ba-badge b4">Feb 4</span>
+        <span class="ba-badge af">Aug 1</span>
+        <input class="ba-range" type="range" min="0" max="100" value="42" aria-label="Reveal Gopal's engagements after, drag or use arrow keys">
+        <div class="ba-handle"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+      </div>
+      <p class="ba-note">746 reactions, 220 saves, 89 comments, 75 sends.</p>
     </div>
 
-    <!-- Screenshot Gallery -->
-    <div class="screenshot-gallery reveal">
-      <div class="ss-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/First Post analytics.png" alt="Gopal first post analytics — 28,784 impressions" loading="lazy">
-        <div class="ss-caption">
-          First Post Analytics
-          <span class="ss-metric">28,784 impressions / 104 reactions / 45 saves</span>
-        </div>
+    <!-- SCRUB 3 -->
+    <div class="ba rv">
+      <div class="ba-bar">
+        <span class="ba-title">Follower growth</span>
+        <span class="ba-jump mono"><span class="a">flat</span><span class="arw">to</span><span class="b">1,509</span></span>
       </div>
-      <div class="ss-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/Profile appearance 123216.png" alt="Gopal 123,216 profile appearances" loading="lazy">
-        <div class="ss-caption">
-          123,216 Profile Appearances
-          <span class="ss-metric">Single week — April 6, 2026</span>
-        </div>
+      <div class="ba-stage">
+        <img class="ba-img" loading="lazy" decoding="async" src="assets/gopal/followers-before.webp" alt="Gopal's LinkedIn follower growth chart on February 4, 2026, flat at 1 new follower" decoding="async">
+        <img class="ba-img ba-after" src="assets/gopal/followers-after.webp" alt="Gopal's LinkedIn follower growth chart on August 1, 2026, showing 1,509 total followers and 1,134 gained" loading="lazy" decoding="async">
+        <span class="ba-badge b4">Feb 4</span>
+        <span class="ba-badge af">Aug 1</span>
+        <input class="ba-range" type="range" min="0" max="100" value="42" aria-label="Reveal Gopal's follower growth after, drag or use arrow keys">
+        <div class="ba-handle"><span class="ba-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
       </div>
-      <div class="ss-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/Profile Appearances on 17-24 Feb.jpeg" alt="Gopal 33,208 appearances Feb 17-24" loading="lazy">
-        <div class="ss-caption">
-          33,208 Weekly Appearances
-          <span class="ss-metric">+532% in 7 days / 79.3% from posts</span>
-        </div>
-      </div>
-      <div class="ss-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/Final Analytics and Leads.png" alt="Gopal social engagement — 305 reactions, 56 saves, 26 sends" loading="lazy">
-        <div class="ss-caption">
-          Social Engagement Breakdown
-          <span class="ss-metric">305 reactions / 56 saves / 26 sends on LinkedIn</span>
-        </div>
-      </div>
-      <div class="ss-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/Profile Views All in one..png" alt="Gopal 1,110 profile viewers" loading="lazy">
-        <div class="ss-caption">
-          1,110 Profile Viewers
-          <span class="ss-metric">Past 90 days — from 37 baseline</span>
-        </div>
-      </div>
-      <div class="ss-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/Side Quest Post analytics.png" alt="Gopal side quest post — 11,654 impressions, 198 reactions" loading="lazy">
-        <div class="ss-caption">
-          Second Viral Post
-          <span class="ss-metric">11,654 impressions / 198 reactions / 292 profile viewers</span>
-        </div>
-      </div>
+      <p class="ba-note">1,134 new followers over the window, 41% at senior level or above.</p>
     </div>
 
-    <!-- Followers Before/After -->
-    <div class="before-after reveal">
-      <div class="ba-card">
-        <div class="ba-header">
-          <span class="ba-badge before">Before</span>
-          <span class="ba-title">Follower Growth — Flatline</span>
+    <!-- REACH -->
+    <div class="reach rv" id="reach" style="margin-top:clamp(1rem,3vw,2rem)">
+      <div>
+        <h3>Most of it happened outside his network.</h3>
+        <p class="lede" style="margin-top:.7rem;font-size:1rem">Followers clapping for you isn't distribution. 78% of the 81,581 impressions landed on people who were not connected to him, which is the part that produces strangers in the inbox.</p>
+        <div class="reach-bar" role="img" aria-label="22 percent in-network, 78 percent out-of-network">
+          <div class="reach-in"></div>
+          <div class="reach-out"></div>
         </div>
-        <div class="ba-image">
-          <img src="Leads generated by me/Gopal's results/Followers Before.png" alt="Gopal followers before — zero new followers on Jan 23" loading="lazy">
-        </div>
-        <div class="ba-stat">
-          <span class="ba-stat-label">New followers on Jan 23</span>
-          <span class="ba-stat-value red">0</span>
-        </div>
-      </div>
-      <div class="ba-card">
-        <div class="ba-header">
-          <span class="ba-badge after">After</span>
-          <span class="ba-title">Follower Growth — Hockey Stick</span>
-        </div>
-        <div class="ba-image">
-          <img src="Leads generated by me/Gopal's results/Followers 957.png" alt="Gopal followers after — 957 total followers, +75% vs prior 90 days" loading="lazy">
-        </div>
-        <div class="ba-stat">
-          <span class="ba-stat-label">Total Followers / Growth</span>
-          <span class="ba-stat-value green">957 / +75%</span>
+        <div class="reach-key">
+          <span><i style="background:var(--ink-3)"></i>In-network 22%</span>
+          <span><i style="background:var(--cyan)"></i>Out-of-network 78%</span>
         </div>
       </div>
+      <div class="reach-big">78<span style="font-size:.45em">%</span></div>
     </div>
+  </div>
+</section>
 
-    <!-- Comment Power -->
-    <div class="callout reveal">
-      <p>A single strategic comment on someone else's post generated 54,254 impressions for Gopal. More reach than most people's posts get in a year. That's the comment engine at work.</p>
-      <cite>Comment on a system design post — "Solid list. One thing to add, case studies without failure models are incomplete."</cite>
-    </div>
+<!-- ══════════════ EVIDENCE WALL ══════════════ -->
+<section class="section" style="padding-top:clamp(3rem,6vw,5rem)">
+  <div class="shell">
+    <h2 class="rv" style="max-width:16ch;margin-bottom:2.5rem">The receipts.</h2>
 
-    <div class="highlight-row reveal">
-      <div class="highlight-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Gopal's results/WhatsApp Image 2026-03-01 at 00.28.00.jpeg" alt="Gopal comment gaining 54,254 impressions" loading="lazy">
-        <div class="highlight-info">
-          <h4>54,254 Impressions from One Comment</h4>
-          <p>Strategic commenting on Dream 100 targets drives massive profile traffic without publishing a single post.</p>
-        </div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:1.25rem;">
-        <div class="highlight-card" onclick="openLightbox(this)" style="margin:0;">
-          <img src="Leads generated by me/Gopal's results/These Companies recuiters Reviewed His profile.png" alt="Companies reviewing Gopal's profile — JPMorgan, Infosys, TCS, Amazon, Accenture" loading="lazy">
-          <div class="highlight-info">
-            <h4>Who's Looking at His Profile</h4>
-            <p>JPMorgan 9.8%, Infosys 9.8%, TCS 8.9%, Amazon 4.5%, Accenture 7.1%, Citi 3.6%, Deloitte 3.5%</p>
-          </div>
-        </div>
-        <div class="highlight-card" onclick="openLightbox(this)" style="margin:0;">
-          <img src="Leads generated by me/Gopal's results/These Companies recuiters Reviewed His profile - 02.png" alt="More companies — HCLTech, GlobalLogic, NXP Semiconductors, Standard Chartered, Coforge" loading="lazy">
-          <div class="highlight-info">
-            <h4>More Enterprise Viewers</h4>
-            <p>HCLTech, GlobalLogic, NXP Semiconductors, Standard Chartered, Coforge — all viewing organically.</p>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:1.25rem;">
-          <div class="case-metric">
-            <div class="case-metric-value">18,499<span style="font-size:0.7em;color:var(--accent-cyan);">%</span></div>
-            <div class="case-metric-label">Impression Growth</div>
-            <div class="case-metric-change">7 → 53,571 in 78 days</div>
-          </div>
-          <div class="case-metric">
-            <div class="case-metric-value">254<span style="font-size:0.7em;color:var(--accent-cyan);">x</span></div>
-            <div class="case-metric-label">Profile Appearance Multiplier</div>
-            <div class="case-metric-change">341 → 123,216 per week</div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="wall">
+      <figure class="ev wide rv" data-shot="assets/gopal/analytics-overview.webp" data-cap="Gopal's full LinkedIn analytics, February 4 to August 1, 2026">
+        <button class="ev-zoom" aria-label="Enlarge full analytics screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/analytics-overview.webp" alt="LinkedIn analytics overview: 81,581 impressions, 37,641 members reached, 22 percent in-network and 78 percent out-of-network, 1,133 social engagements" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>Full analytics, six months</h4>
+          <p>81,581 impressions · 37,641 reached · 220 saves · 746 reactions</p>
+        </figcaption>
+      </figure>
 
-    <!-- Inbound Leads -->
-    <div class="section-header reveal" style="margin-top:3rem;">
-      <span class="label">Inbound Leads</span>
-      <h2>They came to <em class="gradient-text">him</em></h2>
-      <p class="section-sub">4 qualified inbound leads from 4 different countries. No cold outreach. No paid ads. Just a properly positioned LinkedIn profile and strategic content.</p>
-    </div>
+      <figure class="ev wide rv rv-d1" data-shot="assets/gopal/top-posts.webp" data-cap="Gopal's three top performing posts by impressions">
+        <button class="ev-zoom" aria-label="Enlarge top posts screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/top-posts.webp" alt="LinkedIn top performing posts: 29K impressions on the 3 AM production outage post, 12K on the Infosys post, 6K on the recruiter offer post" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>Top performing posts</h4>
+          <p>29K · 12K · 6K impressions. All three are real stories from his own career.</p>
+        </figcaption>
+      </figure>
 
-    <div class="leads-grid reveal">
-      <div class="lead-card" onclick="openLightbox(this)">
-        <div class="lead-card-header">
-          <span class="lead-source">Inbound DM</span>
-          <span class="lead-country">Belgium</span>
-        </div>
-        <div class="lead-card-body">
-          <h4>Hema Guddanti — NRX Digital</h4>
-          <p>Fullstack Developer opportunity in Belgium's banking sector. Java, Spring Boot, ReactJS. Reached out before any content was published — profile optimization alone.</p>
-        </div>
-        <img src="Leads generated by me/Gopal's results/Gopal's Lead 01.jpeg" alt="Hema Guddanti inbound lead from Belgium — Fullstack Developer at NRX Digital" loading="lazy">
-      </div>
-      <div class="lead-card" onclick="openLightbox(this)">
-        <div class="lead-card-header">
-          <span class="lead-source">Inbound DM</span>
-          <span class="lead-country">Silicon Valley, USA</span>
-        </div>
-        <div class="lead-card-body">
-          <h4>Ben Striar — A.Team</h4>
-          <p>VC-backed reinforcement learning startup. Hiring senior DevOps/Backend talent. Found Gopal through LinkedIn. Curated Silicon Valley talent platform.</p>
-        </div>
-        <img src="Leads generated by me/Gopal's results/Gopal's Lead 02.jpeg" alt="Ben Striar from A.Team Silicon Valley — recruiting senior backend talent" loading="lazy">
-      </div>
-      <div class="lead-card" onclick="openLightbox(this)">
-        <div class="lead-card-header">
-          <span class="lead-source">Inbound DM</span>
-          <span class="lead-country">India — Agoda + Contract</span>
-        </div>
-        <div class="lead-card-body">
-          <h4>Saba Shaikh — Agoda (Booking Holdings)</h4>
-          <p>Staff Software Engineer — Backend position. Also: Neha Sharma with a Java Full Stack Developer contract at 1.2L/month. Two leads in one screenshot.</p>
-        </div>
-        <img src="Leads generated by me/Gopal's results/Gopal's Lead 03.jpeg" alt="Saba Shaikh from Agoda and Neha Sharma — dual inbound leads" loading="lazy">
-      </div>
-    </div>
+      <figure class="ev ev--fit rv" data-shot="assets/gopal/first-post.webp" data-cap="Gopal's first ever post: 3 AM, production down, $50M payment system">
+        <button class="ev-zoom" aria-label="Enlarge first post analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/first-post.webp" alt="Analytics for Gopal's first post showing 28,784 impressions, 104 reactions and 45 saves" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>His first ever post</h4>
+          <p>"3 AM. Production down. $50M payment system." On a 654 follower account.</p>
+        </figcaption>
+      </figure>
 
-    <!-- Timeline -->
-    <div class="section-header reveal" style="margin-top:2rem;">
-      <span class="label">Timeline</span>
-      <h2>8 weeks. Zero to <span class="gradient-text">everything.</span></h2>
+      <figure class="ev ev--portrait rv rv-d1" data-shot="assets/gopal/comment-54k.webp" data-cap="A single comment on someone else's post that reached 54,254 impressions">
+        <button class="ev-zoom" aria-label="Enlarge comment analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/comment-54k.webp" alt="A single LinkedIn comment by Gopal showing 54,254 impressions" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>54,254 from one comment</h4>
+          <p>Not a post. One comment on a Dream 100 target's post.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="ev rv rv-d2" data-shot="assets/gopal/profile-appearances-peak.webp" data-cap="Peak week: 86,861 profile appearances in search">
+        <button class="ev-zoom" aria-label="Enlarge profile appearances screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/profile-appearances-peak.webp" alt="LinkedIn search appearances screenshot showing 86,861 appearances in a single week" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>86,861 search appearances</h4>
+          <p>Peak week, from a 341 baseline.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="ev rv" data-shot="assets/gopal/recruiters-01.webp" data-cap="Companies whose recruiters viewed Gopal's profile">
+        <button class="ev-zoom" aria-label="Enlarge recruiter companies screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/recruiters-01.webp" alt="LinkedIn viewer breakdown showing JPMorgan, Infosys, TCS, Amazon, Accenture, Citi and Deloitte" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>Who started looking</h4>
+          <p>JPMorgan 9.8% · Infosys 9.8% · TCS 8.9% · Accenture 7.1% · Amazon 4.5%</p>
+        </figcaption>
+      </figure>
+
+      <figure class="ev rv rv-d1" data-shot="assets/gopal/recruiters-02.webp" data-cap="More enterprise viewers on Gopal's profile">
+        <button class="ev-zoom" aria-label="Enlarge second recruiter companies screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/recruiters-02.webp" alt="LinkedIn viewer breakdown showing HCLTech, GlobalLogic, NXP Semiconductors, Standard Chartered and Coforge" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>And kept looking</h4>
+          <p>HCLTech · GlobalLogic · NXP Semiconductors · Standard Chartered · Coforge</p>
+        </figcaption>
+      </figure>
+
+      <figure class="ev full rv" data-shot="assets/gopal/profile-viewers.webp" data-cap="Gopal's profile viewers: 19 in the week ending February 4, then 1,110 across 90 days">
+        <button class="ev-zoom" aria-label="Enlarge profile viewer analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/profile-viewers.webp" alt="LinkedIn who viewed your profile analytics for Gopal showing 1,110 profile viewers over 90 days, with the week ending February 4 at 19 viewers" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>19 viewers a week, then 1,110</h4>
+          <p>The tooltip sits on the week ending Feb 4, the day we started: 19 viewers. The same view, 90 days on: 1,110.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="ev ev--fit rv rv-d2" data-shot="assets/gopal/second-viral-post.webp" data-cap="Gopal's second viral post: I quit my job at Infosys with no backup plan">
+        <button class="ev-zoom" aria-label="Enlarge second viral post analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/second-viral-post.webp" alt="Analytics for Gopal's second viral post showing 11,654 impressions and 198 reactions" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>Then it happened again</h4>
+          <p>"I quit my job at Infosys with no backup plan." Now at 12K impressions.</p>
+        </figcaption>
+      </figure>
     </div>
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="timeline-date">Week 1-2</div>
-        <div class="timeline-title">Profile Overhaul</div>
-        <div class="timeline-desc">Complete rewrite of headline, about, experience. Conversion-optimized for his ICP. Featured section with case studies. Banner designed.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Week 3</div>
-        <div class="timeline-title">Comment Engine Activated</div>
-        <div class="timeline-desc">Strategic commenting on Dream 100 targets. Profile views started climbing. First inbound lead arrived — from Belgium. Before any post was published.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Week 4</div>
-        <div class="timeline-title">First Post Goes Viral</div>
-        <div class="timeline-desc">"3 AM. Production down." — 28,784 impressions. 104 reactions. 45 saves. 344 profile viewers. 55 new followers. On a 654-follower account.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Week 5-6</div>
-        <div class="timeline-title">Lead Machine Activated</div>
-        <div class="timeline-desc">Silicon Valley startup (A.Team) reaches out. Profile appearances hit 123,216/week. JPMorgan, Amazon, Citi recruiters viewing the profile.</div>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-date">Week 7-8</div>
-        <div class="timeline-title">Compounding Results</div>
-        <div class="timeline-desc">53,571 total impressions. 1,110 profile viewers. Agoda (Booking Holdings) reaches out for Staff Engineer role. Second post hits 11,654 impressions with 198 reactions.</div>
+  </div>
+</section>
+
+<!-- ══════════════ GOPAL INBOUND ══════════════ -->
+<section class="section" style="padding-top:0">
+  <div class="shell">
+    <h2 class="rv" style="max-width:20ch;margin-bottom:1rem">Then they started arriving.</h2>
+    <p class="lede rv rv-d1" style="margin-bottom:2.5rem">Seven qualified inbound conversations across four countries. No cold outreach, no ads. These are the messages, not a summary of them.</p>
+
+    <div class="thread">
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">MAY 21</span><span class="msg-role">United Kingdom · founder</span></div>
+          <p class="msg-q">"I am from UK and I would like to connect with you as I am working on high ticket product and wondering if you can be onboard to collaborate and deliver this."</p>
+          <p class="msg-who">Hitendra Kotamraju · Azure Solutions Architect, infrajet.dev</p>
+        </div>
+        <div class="msg-shot"><img src="assets/gopal/inbound-dm.webp" alt="LinkedIn inbound message to Gopal from a UK founder asking him to collaborate on a high ticket product" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">FEB 28</span><span class="msg-role">Belgium · banking</span></div>
+          <p class="msg-q">A fullstack role in Belgium's banking sector, Java and Spring Boot. It arrived before a single post went out, off the rebuilt profile alone.</p>
+          <p class="msg-who">Hema Guddanti · NRX Digital</p>
+        </div>
+        <div class="msg-shot"><img src="assets/gopal/lead-01.webp" alt="LinkedIn inbound message to Gopal from a recruiter at NRX Digital in Belgium" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">MAR 5</span><span class="msg-role">Silicon Valley · VC-backed</span></div>
+          <p class="msg-q">A curated Silicon Valley talent platform reached out about senior backend work on a VC-backed reinforcement learning startup. They found him through LinkedIn.</p>
+          <p class="msg-who">Ben Striar · A.Team</p>
+        </div>
+        <div class="msg-shot"><img src="assets/gopal/lead-02.webp" alt="LinkedIn inbound message to Gopal from A.Team in Silicon Valley about senior backend work" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">MAR 23</span><span class="msg-role">India · Booking Holdings</span></div>
+          <p class="msg-q">A Staff Software Engineer opening at Agoda, plus a second contract approach in the same week. Two separate inbound leads in one screenshot.</p>
+          <p class="msg-who">Saba Shaikh · Agoda</p>
+        </div>
+        <div class="msg-shot"><img src="assets/gopal/lead-03.webp" alt="LinkedIn inbound messages to Gopal from Agoda and a contract recruiter" loading="lazy" decoding="async"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TIMELINE ══════════════ -->
+<section class="section" style="padding-top:0">
+  <div class="shell">
+    <h2 class="rv" style="margin-bottom:2.5rem">How six months went.</h2>
+    <div class="tl-wrap rv">
+      <div class="tl">
+        <div class="tl-item">
+          <div class="tl-when">Feb 4</div>
+          <h4>Profile rebuilt</h4>
+          <p>Headline, about, experience and featured section rewritten as a conversion page. Banner designed. Eight old posts deleted. Baseline that day: 7 impressions, 0 engagements.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">Feb 19</div>
+          <h4>First post lands</h4>
+          <p>"3 AM. Production down. $50M payment system." 28,784 impressions, 104 reactions, 45 saves, 344 profile viewers, on a 654 follower account.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">Feb 28 to Mar 23</div>
+          <h4>Inbound starts</h4>
+          <p>Belgium, then Silicon Valley, then Agoda. Four qualified conversations in under a month, none of them chased.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">Mar 8</div>
+          <h4>It happens twice</h4>
+          <p>A second story post reaches 12K impressions and 247 engagements. The pattern is confirmed, not a fluke.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">Apr to Jun</div>
+          <h4>Compounding</h4>
+          <p>Saves climb past 200. Search appearances peak at 86,861 in one week. Recruiters from JPMorgan, Amazon and Standard Chartered start showing up in the viewer list.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-when">Aug 1</div>
+          <h4>Where it stands</h4>
+          <p>81,581 impressions. 37,641 people reached, 78% of them strangers. 1,509 followers. 1,188 engagements. From 7 and 0.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<hr class="rule">
 
-<!-- ═══════════════════════════════════════════
-     CASE STUDY 2: JAY
-     ═══════════════════════════════════════════ -->
-<section class="case-study section-pad" id="jay">
-  <div class="container">
-    <div class="case-header reveal">
-      <span class="label">Case Study 02</span>
-      <h2 class="case-client-name">Jay Gorfad</h2>
-      <p class="case-tagline">Freelance developer stuck at zero visibility. No profile views, no inbound leads, no online presence. In 4 months, he went from invisible to landing 15 paying clients — all through LinkedIn.</p>
-      <div class="case-meta">
-        <div class="case-meta-item"><strong>Timeline:</strong> 4 months</div>
-        <div class="case-meta-item"><strong>Role:</strong> Freelance Developer</div>
-        <div class="case-meta-item"><strong>Starting Profile Views:</strong> ~0/month</div>
-      </div>
-    </div>
-
-    <div class="case-metrics reveal">
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="1109" class="counter">0</span></div>
-        <div class="case-metric-label">Profile Viewers (Year)</div>
-        <div class="case-metric-change">Sustained traffic over 12 months</div>
-      </div>
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="2609" class="counter">0</span></div>
-        <div class="case-metric-label">Followers Built</div>
-        <div class="case-metric-change">+135.9% impression growth this week</div>
-      </div>
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="15" class="counter">0</span></div>
-        <div class="case-metric-label">Paying Clients Landed</div>
-        <div class="case-metric-change">In 4 months — all from LinkedIn</div>
-      </div>
-    </div>
-
-    <div class="highlight-row reveal">
-      <div class="highlight-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Jay's Results/WhatsApp Image 2026-03-24 at 17.24.55.jpeg" alt="Jay Gorfad analytics — 2,609 followers, 332 profile viewers, 125 post impressions" loading="lazy">
-        <div class="highlight-info">
-          <h4>Jay's Current Dashboard</h4>
-          <p>2,609 followers. 332 profile viewers (90 days). 125 impressions this week (+135.9%). The system keeps compounding even months later.</p>
-        </div>
-      </div>
-      <div class="highlight-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Jay's Results/WhatsApp Image 2026-03-24 at 17.24.56.jpeg" alt="Jay Gorfad profile views — 1,109 viewers over 365 days, consistent traffic" loading="lazy">
-        <div class="highlight-info">
-          <h4>Consistent Traffic Over 12 Months</h4>
-          <p>1,109 profile viewers over the past year. +109% this week. The system we built continues to drive traffic long after the initial engagement.</p>
+<!-- ══════════════ CASE 02 · JAY ══════════════ -->
+<section class="section" id="jay">
+  <div class="shell">
+    <div class="case-head rv">
+      <div class="case-num">02</div>
+      <div>
+        <h2 class="case-name">Jay Gorfad</h2>
+        <p class="lede">An Upwork growth strategist with real results and a profile that hid them. We rebuilt the positioning around one anchor claim, then made the content ask a question his buyers answer in the DMs.</p>
+        <div class="case-meta">
+          <span class="pill">Role <b>Upwork Growth Strategist</b></span>
+          <span class="pill">Anchor <b>$970K+ helped earned</b></span>
+          <span class="pill">Window <b>Apr to Jul, 2026</b></span>
         </div>
       </div>
     </div>
 
-    <div class="callout reveal">
-      <p>Jay went from zero profile views to 15 paying clients in 4 months. He didn't run ads. He didn't cold DM thousands of people. He had a properly built LinkedIn system that made clients come to him.</p>
-      <cite>The blueprint that proved the Forbidden Linker system works.</cite>
+    <div class="score score--3 rv" style="margin-bottom:clamp(2rem,4vw,3rem)">
+      <div class="score-cell">
+        <div class="score-n" data-count="3183">3,183</div>
+        <div class="score-l">Followers</div>
+        <div class="score-s">up 131% year on year</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-n" data-count="1901">1,901</div>
+        <div class="score-l">New followers</div>
+        <div class="score-s">365 day view</div>
+      </div>
+      <div class="score-cell">
+        <div class="score-n" data-count="7">7</div>
+        <div class="score-l">Inbound conversations</div>
+        <div class="score-s">Apr 11 to Jul 21, 2026</div>
+      </div>
+    </div>
+
+    <div class="wall rv" style="margin-bottom:clamp(1rem,2vw,1.5rem)">
+      <figure class="ev wide" data-shot="assets/jay/followers-before.webp" data-cap="Jay's follower growth analytics with the tooltip at January 2: 0 new followers">
+        <button class="ev-zoom" aria-label="Enlarge Jay's follower baseline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/jay/followers-before.webp" alt="Jay's LinkedIn follower growth chart with the tooltip on January 2 showing 0 new followers">
+        <figcaption class="ev-cap">
+          <h4>The flat stretch</h4>
+          <p>Tooltip on Jan 2: 0 new followers that day.</p>
+        </figcaption>
+      </figure>
+      <figure class="ev wide" data-shot="assets/jay/followers-after.webp" data-cap="Jay's follower growth on August 1, 2026: 3,183 total followers, up 131 percent, 1,901 new">
+        <button class="ev-zoom" aria-label="Enlarge Jay's follower growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/jay/followers-after.webp" alt="Jay's LinkedIn follower growth on August 1 2026 showing 3,183 total followers, up 131 percent, and 1,901 new followers">
+        <figcaption class="ev-cap">
+          <h4>3,183 followers, up 131%</h4>
+          <p>Aug 1 tooltip: 1,901 new followers across the 365 day view.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="ba-note" style="margin-bottom:clamp(2rem,4vw,3rem)">Jay's own 365 day analytics. We came in at the end of March 2026, so this window opens before we did. The seven conversations below are what the work produced.</p>
+
+    <div class="wall rv" style="margin-bottom:clamp(2.5rem,5vw,4rem)">
+      <figure class="ev wide" data-shot="assets/jay/dashboard.webp" data-cap="Jay's LinkedIn dashboard: followers, profile viewers and weekly impressions">
+        <button class="ev-zoom" aria-label="Enlarge Jay's dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/jay/dashboard.webp" alt="Jay's LinkedIn analytics dashboard showing follower count, profile viewers and impressions for the week" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>The dashboard, March</h4>
+          <p>2,609 followers and 332 profile viewers at that point, on the way to 3,183.</p>
+        </figcaption>
+      </figure>
+      <figure class="ev wide" data-shot="assets/jay/profile-viewers.webp" data-cap="1,109 profile viewers over 12 months on Jay's profile">
+        <button class="ev-zoom" aria-label="Enlarge Jay's profile viewer analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/jay/profile-viewers.webp" alt="Jay's LinkedIn profile viewer analytics showing 1,109 viewers over the past 365 days" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>1,109 profile viewers</h4>
+          <p>The tooltip sits on a week in March 2025: 2 viewers. Across the year since: 1,109.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <h3 class="rv" style="margin-bottom:.8rem">Seven inbound conversations in fourteen weeks.</h3>
+    <p class="lede rv rv-d1" style="margin-bottom:2.5rem">Every one from his exact ICP: working freelancers who want more and better Upwork work. Their words, screenshotted.</p>
+
+    <div class="thread">
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">MAY 7</span><span class="msg-role">AI automation consultant</span></div>
+          <p class="msg-q">"I've been following your work in the online bidding space. I am looking for a specialist to take ownership of our bidding strategy on platforms like Upwork and Freelancer to drive higher-quality lead flow."</p>
+          <p class="msg-who">Bharat Gunani</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-04.webp" alt="LinkedIn inbound message to Jay from an AI automation consultant seeking a bidding strategy specialist" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">JUN 1</span><span class="msg-role">Product and growth lead</span></div>
+          <p class="msg-q">"Your content about Upwork really got my attention. I see that you're offering audit calls, so I am interested in hearing more."</p>
+          <p class="msg-who">Miodrag Čajetinac · Moonstruck. He sent the post's keyword first, then this.</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-06.webp" alt="LinkedIn inbound message to Jay from a product and growth lead who found him through his content and wants an audit call" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">JUL 21</span><span class="msg-role">WordPress engineer</span></div>
+          <p class="msg-q">"I am wordpress developer and looking for upwork experts who can handle my profile bids and can able to generate leads using his strategy and analysis."</p>
+          <p class="msg-who">Harshvi Shah</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-07.webp" alt="LinkedIn inbound message to Jay from a WordPress engineer looking for an Upwork expert to handle profile bids" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">APR 15</span><span class="msg-role">Full stack engineer</span></div>
+          <p class="msg-q">"I already have an Upwork account and am actively looking to improve my profile performance, increase quality leads, and secure more consistent projects."</p>
+          <p class="msg-who">Ravi Gotecha · $250K+ generated, 50+ clients, US, UK, UAE, Australia</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-02.webp" alt="LinkedIn inbound message to Jay from a full stack engineer wanting to improve Upwork profile performance" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">APR 23</span><span class="msg-role">Freelance WordPress developer</span></div>
+          <p class="msg-q">"Hey Jay, would love to learn more about your services and what you offer." Two messages later: "Could you share a calendar / availabilities for next week?"</p>
+          <p class="msg-who">Sam Kim</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-01.webp" alt="LinkedIn inbound message to Jay from a freelance WordPress developer asking about services and requesting a calendar" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">MAY 4</span><span class="msg-role">Google and Meta Ads specialist</span></div>
+          <p class="msg-q">"opinion. what do you think?" He pasted his own Upwork profile URL and asked Jay to look at it.</p>
+          <p class="msg-who">Igors Obuhovs</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-05.webp" alt="LinkedIn inbound message to Jay from a Google and Meta Ads specialist sharing his Upwork profile and asking for an opinion" loading="lazy" decoding="async"></div>
+      </article>
+
+      <article class="msg rv">
+        <div class="msg-body">
+          <div class="msg-meta"><span class="msg-date">APR 11</span><span class="msg-role">Freelance full-stack developer</span></div>
+          <p class="msg-q">He opened with "looking forward to staying in touch." Jay replied with a diagnosis, not a pitch: "I looked at your Upwork and you're undercharging for what you do."</p>
+          <p class="msg-who">Vijay Puchhadiya · React, Next, Node.js, MongoDB</p>
+        </div>
+        <div class="msg-shot"><img src="assets/jay/inbound-03.webp" alt="LinkedIn conversation between Jay and a freelance full-stack developer, where Jay diagnoses that he is undercharging on Upwork" loading="lazy" decoding="async"></div>
+      </article>
+    </div>
+
+    <div class="quote rv" style="margin-top:clamp(1.5rem,3vw,2.25rem)">
+      <p>All seven came <b>to him</b>. No cold outreach, no ads, no lead magnet. A profile that finally said what he does, and content that asked a question his buyers wanted to answer.</p>
+      <cite>April 11 to July 21, 2026. Every message above is screenshotted from Jay's inbox.</cite>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<hr class="rule">
 
-<!-- ═══════════════════════════════════════════
-     CASE STUDY 3: ARKESH
-     ═══════════════════════════════════════════ -->
-<section class="case-study section-pad" id="arkesh">
-  <div class="container">
-    <div class="case-header reveal">
-      <span class="label">Case Study 03</span>
-      <h2 class="case-client-name">Arkesh Kalathiya</h2>
-      <p class="case-tagline">Technical Lead in Canada. 8+ years experience. Profile scored 3.2 out of 10. Within weeks of optimization, comments started getting thousands of impressions and recruiters came knocking with remote opportunities.</p>
-      <div class="case-meta">
-        <div class="case-meta-item"><strong>Timeline:</strong> 3 weeks (setup only)</div>
-        <div class="case-meta-item"><strong>Role:</strong> Technical Lead, Full Stack Developer</div>
-        <div class="case-meta-item"><strong>Location:</strong> Alberta, Canada</div>
-        <div class="case-meta-item"><strong>Profile Score:</strong> 3.2/10 → Optimized</div>
-      </div>
-    </div>
-
-    <div class="case-metrics reveal">
-      <div class="case-metric">
-        <div class="case-metric-value">3.2 <span style="font-size:0.7em;color:var(--accent-cyan);margin:0 0.15em;">&#10132;</span> <span style="color:var(--accent-green);">Optimized</span></div>
-        <div class="case-metric-label">Profile Score Transformation</div>
-        <div class="case-metric-change">Complete profile overhaul</div>
-      </div>
-      <div class="case-metric">
-        <div class="case-metric-value"><span data-target="4351" class="counter">0</span></div>
-        <div class="case-metric-label">Impressions from One Comment</div>
-        <div class="case-metric-change">Strategic comment engine activated</div>
-      </div>
-      <div class="case-metric">
-        <div class="case-metric-value">1</div>
-        <div class="case-metric-label">Inbound Recruiter Lead</div>
-        <div class="case-metric-change">100% remote Senior SWE role</div>
-      </div>
-    </div>
-
-    <div class="highlight-row reveal">
-      <div class="highlight-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Arkesh's Results/Arkesh's First Comment Response.png" alt="Arkesh comment gaining 4,351 impressions" loading="lazy">
-        <div class="highlight-info">
-          <h4>4,351 Impressions from First Strategic Comment</h4>
-          <p>Within weeks of activation. Comment on an Atlassian layoffs post about git history — genuine, technical, and it got noticed. 13 reactions, 4 comments.</p>
-        </div>
-      </div>
-      <div class="highlight-card" onclick="openLightbox(this)">
-        <img src="Leads generated by me/Arkesh's Results/Arkesh's First Inbound Lead.png" alt="Arkesh inbound lead — Senior Software Engineer 100% remote role from Umar Bukhari" loading="lazy">
-        <div class="highlight-info">
-          <h4>First Inbound Recruiter — Remote SWE Role</h4>
-          <p>Umar Bukhari reached out for a Senior Software Engineer position at a software consulting firm. 100% remote. Canada-wide. Java, Spring, AWS, PyTorch — perfect match.</p>
+<!-- ══════════════ CASE 03 · ARKESH ══════════════ -->
+<section class="section" id="arkesh">
+  <div class="shell">
+    <div class="case-head rv">
+      <div class="case-num">03</div>
+      <div>
+        <h2 class="case-name">Arkesh Kalathiya</h2>
+        <p class="lede">A technical lead in Alberta whose profile scored 3.2 out of 10. This was a setup engagement only, three weeks, no ongoing content. Included because of what happened anyway.</p>
+        <div class="case-meta">
+          <span class="pill">Role <b>Technical Lead</b></span>
+          <span class="pill">Location <b>Alberta, Canada</b></span>
+          <span class="pill">Scope <b>Profile setup only</b></span>
+          <span class="pill">Referred by <b>Gopal</b></span>
         </div>
       </div>
     </div>
 
-    <div class="callout reveal">
-      <p>Arkesh was referred by Gopal — after seeing what the system did for Gopal's profile. The first USD client. Proof that results generate referrals, and referrals close faster than cold outreach.</p>
-      <cite>Referral conversion — Gopal's results sold the service without a pitch.</cite>
+    <div class="wall">
+      <figure class="ev tall rv" data-shot="assets/arkesh/comment-4351.webp" data-cap="Arkesh's first strategic comment reaching 4,351 impressions">
+        <button class="ev-zoom" aria-label="Enlarge Arkesh comment analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/arkesh/comment-4351.webp" alt="Arkesh's first strategic LinkedIn comment showing 4,351 impressions, 13 reactions and 4 replies" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>4,351 impressions, first comment</h4>
+          <p>Weeks after activation. A genuine technical point about git history on a layoffs post.</p>
+        </figcaption>
+      </figure>
+
+      <figure class="ev tall rv rv-d1" data-shot="assets/arkesh/inbound-lead.webp" data-cap="Arkesh's first inbound recruiter approach for a fully remote senior role">
+        <button class="ev-zoom" aria-label="Enlarge Arkesh inbound lead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/arkesh/inbound-lead.webp" alt="Inbound LinkedIn message to Arkesh about a fully remote Senior Software Engineer role in Canada" decoding="async">
+        <figcaption class="ev-cap">
+          <h4>First inbound recruiter</h4>
+          <p>Senior Software Engineer, 100% remote, Canada-wide. Java, Spring, AWS.</p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="quote rv" style="margin-top:clamp(1.2rem,2.5vw,1.5rem)">
+      <p>Arkesh came to us <b>because of Gopal's results</b>, not because of a pitch. That's the whole model working end to end.</p>
+      <cite>Referral, March 2026. The first USD engagement.</cite>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<hr class="rule">
 
-<!-- ═══════════════════════════════════════════
-     COMPANIES SECTION
-     ═══════════════════════════════════════════ -->
-<section class="companies-section section-pad">
-  <div class="container" style="text-align:center;">
-    <div class="section-header reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-      <span class="label">Profile Viewers</span>
-      <h2>Recruiters from these companies<br>reviewed my clients' profiles</h2>
-    </div>
-    <div class="companies-grid reveal">
-      <span class="company-chip highlight">JPMorgan Chase</span>
-      <span class="company-chip highlight">Amazon</span>
-      <span class="company-chip highlight">Citi</span>
-      <span class="company-chip highlight">Agoda</span>
-      <span class="company-chip">Accenture</span>
-      <span class="company-chip">Deloitte</span>
-      <span class="company-chip">Infosys</span>
-      <span class="company-chip">TCS</span>
-      <span class="company-chip">Morgan Stanley</span>
-      <span class="company-chip">UBS</span>
-      <span class="company-chip">Standard Chartered</span>
-      <span class="company-chip">HCLTech</span>
-      <span class="company-chip">Cognizant</span>
-      <span class="company-chip">Publicis Sapient</span>
-      <span class="company-chip">NXP Semiconductors</span>
-      <span class="company-chip">GlobalLogic</span>
-      <span class="company-chip highlight">A.Team (Silicon Valley)</span>
-      <span class="company-chip">einfochips</span>
-      <span class="company-chip">VOLANSYS</span>
-      <span class="company-chip">Altimetrik</span>
-      <span class="company-chip">Coforge</span>
-      <span class="company-chip">Bacancy</span>
-      <span class="company-chip">Paytm</span>
-      <span class="company-chip">Manhattan Associates</span>
-      <span class="company-chip">Tech Mahindra</span>
-      <span class="company-chip">Capgemini</span>
-      <span class="company-chip">LTIMindtree</span>
-      <span class="company-chip">Redwood Software</span>
-    </div>
-  </div>
-</section>
+<!-- ══════════════ METHOD ══════════════ -->
+<section class="section" id="method">
+  <div class="shell">
+    <h2 class="rv" style="max-width:16ch;margin-bottom:1rem">Same three layers, every time.</h2>
+    <p class="lede rv rv-d1" style="margin-bottom:3rem">The positioning changes with who you are. What sits underneath doesn't.</p>
 
-<div class="section-divider"></div>
-
-<!-- ═══════════════════════════════════════════
-     THE SYSTEM
-     ═══════════════════════════════════════════ -->
-<section class="system-section section-pad" id="system">
-  <div class="container">
-    <div class="section-header reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-      <span class="label">The System</span>
-      <h2>Three layers.<br><span class="gradient-text">One revenue machine.</span></h2>
-      <p class="section-sub" style="text-align:center;">Every client gets the same system. The pitch changes based on who you are. The machine underneath is identical — and it compounds over time.</p>
-    </div>
-
-    <div class="system-layers">
-      <div class="layer-card reveal reveal-delay-1">
-        <div class="layer-number"><span class="num">1</span> Foundation</div>
-        <h3>Profile as a<br>Landing Page</h3>
-        <p>Your LinkedIn profile is a conversion page. Not a resume. We rebuild it to answer one question: "Why should I work with this person?"</p>
-        <ul class="layer-items">
-          <li>Headline = outcome statement + searchable keywords</li>
-          <li>About section in answer-block format with clear CTA</li>
-          <li>Featured section = proof, case studies, lead magnets</li>
-          <li>AI-search optimized so ChatGPT recommends you</li>
+    <div class="layers">
+      <div class="layer rv">
+        <div class="layer-n">L1</div>
+        <div>
+          <h3>The profile is a landing page</h3>
+          <p style="color:var(--ink-2);font-size:.95rem">It isn't a resume. It has one job: answer "why this person" for someone who arrived thirty seconds ago and is already half gone.</p>
+          <div class="layer-when">Week 1 to 2</div>
+        </div>
+        <ul>
+          <li>Headline as a searchable outcome statement, not a job title</li>
+          <li>About section opening with a direct answer block, closing with one clear next step</li>
+          <li>Featured section carrying proof: case studies, checklists, the work itself</li>
+          <li>Structured so AI search tools can read and recommend you</li>
         </ul>
-        <div class="layer-timeline">Week 1-2</div>
       </div>
-      <div class="layer-card reveal reveal-delay-2">
-        <div class="layer-number"><span class="num">2</span> Authority Engine</div>
-        <h3>Content that<br>generates leads</h3>
-        <p>3x/week content in your authentic voice. Every post has a lead-gen angle. Story hooks over advice. Specific numbers over vague claims.</p>
-        <ul class="layer-items">
-          <li>Story-driven posts (41x more reach than advice posts)</li>
-          <li>Strategic comment engine on Dream 100 targets</li>
-          <li>Engagement strategy driving profile views</li>
-          <li>Every post moves someone closer to your DMs</li>
+
+      <div class="layer rv">
+        <div class="layer-n">L2</div>
+        <div>
+          <h3>Content that earns strangers</h3>
+          <p style="color:var(--ink-2);font-size:.95rem">Three to four posts a week in the client's own voice, built around stories they actually lived. Reactions in the first hours decide reach, so the writing is engineered for that.</p>
+          <div class="layer-when">Week 2 onward</div>
+        </div>
+        <ul>
+          <li>Story hooks over advice hooks. Gopal's two story posts did 29K and 12K, his advice posts did under 1K</li>
+          <li>Comment engine on a Dream 100 list. One of Gopal's comments reached 54,254 people</li>
+          <li>Specific numbers and real production detail, because vague posts get scrolled</li>
+          <li>Every post pointed at a next step, not left hanging</li>
         </ul>
-        <div class="layer-timeline">Week 2-8</div>
       </div>
-      <div class="layer-card reveal reveal-delay-3">
-        <div class="layer-number"><span class="num">3</span> Lead Machine</div>
-        <h3>Inbound leads<br>on autopilot</h3>
-        <p>The profile converts visitors. The content drives visitors. The system compounds. Inbound leads start arriving within 30-45 days.</p>
-        <ul class="layer-items">
-          <li>Inbound DMs from profile + content authority</li>
-          <li>Warm introductions from Dream 100 network</li>
-          <li>Referrals from happy clients (Arkesh came from Gopal)</li>
-          <li>Track: leads → calls booked → deals closed</li>
+
+      <div class="layer rv">
+        <div class="layer-n">L3</div>
+        <div>
+          <h3>Inbound, then conversation</h3>
+          <p style="color:var(--ink-2);font-size:.95rem">The profile converts the visit, the content creates the visit. What comes back is a DM from someone who already decided you might be the answer.</p>
+          <div class="layer-when">Week 4 onward</div>
+        </div>
+        <ul>
+          <li>First inbound typically lands in 30 to 45 days. Gopal's arrived in week 3</li>
+          <li>Qualifying handled in the thread so calls are worth taking</li>
+          <li>Referrals compound. Arkesh came directly from Gopal's numbers</li>
+          <li>Tracked end to end: conversations, calls booked, work won</li>
         </ul>
-        <div class="layer-timeline">Week 4+</div>
       </div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
+<!-- ══════════════ ICP ══════════════ -->
+<section class="section">
+  <div class="shell">
+    <h2 class="rv" style="max-width:20ch;margin-bottom:1rem">Built for people who are already good.</h2>
+    <p class="lede rv rv-d1" style="margin-bottom:3rem">And invisible on the platform where their next client is currently looking at someone worse.</p>
 
-<!-- ═══════════════════════════════════════════
-     WHO THIS IS FOR
-     ═══════════════════════════════════════════ -->
-<section class="section-pad">
-  <div class="container">
-    <div class="section-header reveal" style="text-align:center;display:flex;flex-direction:column;align-items:center;">
-      <span class="label">Ideal Clients</span>
-      <h2>Built for people who are<br><span class="gradient-text">great at what they do</span></h2>
-      <p class="section-sub" style="text-align:center;">But invisible on the platform where their next client, job, or investor is already looking.</p>
-    </div>
-
-    <div class="icp-grid">
-      <div class="icp-card reveal reveal-delay-1">
-        <span class="icp-icon">&#9883;</span>
-        <h4>Freelancers & Developers</h4>
-        <p class="icp-problem">Invisible to global recruiters. Stuck at local rates. Can't break into international markets despite having the skills.</p>
-        <p class="icp-outcome">Inbound project offers from companies like JPMorgan, Amazon, and A.Team — without cold outreach.</p>
-      </div>
-      <div class="icp-card reveal reveal-delay-2">
-        <span class="icp-icon">&#9878;</span>
-        <h4>CTOs & Tech Founders</h4>
-        <p class="icp-problem">Building a company but nobody knows. Can't attract talent, investors, or strategic partnerships at scale.</p>
-        <p class="icp-outcome">Become the person everyone in your industry wants to work with. Talent and investors come to you.</p>
-      </div>
-      <div class="icp-card reveal reveal-delay-3">
-        <span class="icp-icon">&#9853;</span>
-        <h4>Consultants & Fractionals</h4>
-        <p class="icp-problem">Feast-famine cycle. Living on referrals with no predictable pipeline. Every month starts from scratch.</p>
-        <p class="icp-outcome">3-5 qualified inbound leads per month. Predictable pipeline. Stop chasing — make them chase you.</p>
-      </div>
-      <div class="icp-card reveal reveal-delay-4">
-        <span class="icp-icon">&#9776;</span>
-        <h4>Agency Owners</h4>
-        <p class="icp-problem">Competing on price. No differentiation. Can't land enterprise clients or escape the race to the bottom.</p>
-        <p class="icp-outcome">Premium positioning that kills price competition. Attract clients who pay for value, not hours.</p>
-      </div>
+    <div class="icp">
+      <article class="icp-card rv">
+        <h4>Freelancers and developers</h4>
+        <p class="icp-p">You're invisible to anyone hiring outside your city, stuck at local rates while the same work bills four times higher somewhere else.</p>
+        <p class="icp-o">Project offers arriving from companies like <b>JPMorgan, Agoda and A.Team</b>, without sending a single cold message.</p>
+      </article>
+      <article class="icp-card rv rv-d1">
+        <h4>CTOs and technical founders</h4>
+        <p class="icp-p">You're building something real that nobody's heard of. Hiring is hard, fundraising is harder, and neither gets easier while you're unknown.</p>
+        <p class="icp-o">Become the person your industry already knows, so that <b>talent and investors open the conversation</b> instead of you.</p>
+      </article>
+      <article class="icp-card rv rv-d1">
+        <h4>Consultants and fractionals</h4>
+        <p class="icp-p">Feast and famine on repeat. Every month restarts from zero, and the pipeline is whoever happens to remember you.</p>
+        <p class="icp-o">A steady flow of <b>qualified inbound conversations</b> so you stop chasing and start selecting.</p>
+      </article>
+      <article class="icp-card rv rv-d2">
+        <h4>Agency owners</h4>
+        <p class="icp-p">You're competing on price against people who are worse than you, because nothing visible separates you from them.</p>
+        <p class="icp-o">Positioning that <b>ends the price conversation</b> and pulls in clients who buy on judgment.</p>
+      </article>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ═══════════════════════════════════════════
-     CTA SECTION
-     ═══════════════════════════════════════════ -->
-<section class="cta-section section-pad" id="cta">
-  <div class="container cta-content">
-    <div class="reveal">
-      <span class="label" style="justify-content:center;">Next Step</span>
-      <h2 style="margin-top:0.75rem;">Ready to build your<br><em style="font-style:italic;" class="gradient-text">lead machine?</em></h2>
-      <p class="cta-sub">DM me "PROFILE" on LinkedIn for a free diagnostic. I'll tell you exactly what's broken and what it's costing you. No pitch. Just diagnosis.</p>
-      <a href="https://linkedin.com/in/yash-limbachiya" target="_blank" class="cta-button">
-        DM me on LinkedIn
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
+<!-- ══════════════ CTA ══════════════ -->
+<section class="section cta" id="contact">
+  <div class="shell">
+    <h2 class="rv">Want to know what your<br>profile is <em>actually costing you?</em></h2>
+    <p class="lede rv rv-d1">Send me the word PROFILE on LinkedIn. I'll go through your profile and tell you exactly what's broken and what it's costing you. No pitch. Just the diagnosis.</p>
+    <div class="cta-actions rv rv-d2">
+      <a href="https://linkedin.com/in/yash-limbachiya" target="_blank" rel="noopener" class="btn btn-primary">
+        Get a free diagnostic
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
       </a>
-      <p class="cta-trust">I take a maximum of 5 clients at a time. Currently have 3 spots open.</p>
     </div>
+    <p class="cta-fine rv rv-d3">Five clients at a time, maximum. Three seats open right now.</p>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════
-     FOOTER
-     ═══════════════════════════════════════════ -->
-<footer class="footer">
-  <div class="container">
-    <p><span class="footer-brand">Forbidden Linker</span></p>
-    <p style="margin-top:0.5rem;">LinkedIn Lead Generation & Revenue System</p>
-    <p style="margin-top:0.25rem;">Yash Limbachiya — Surat, India</p>
+</main>
+
+<footer>
+  <div class="shell foot">
+    <a href="#" class="brand"><span class="dot"></span>Forbidden Linker</a>
+    <p>LinkedIn lead generation and revenue systems</p>
+    <p>Yash Limbachiya · Surat, India</p>
   </div>
 </footer>
 
-<!-- ═══════════════════════════════════════════
-     LIGHTBOX
-     ═══════════════════════════════════════════ -->
-<div class="lightbox" id="lightbox" onclick="closeLightbox()">
-  <img id="lightbox-img" src="" alt="Enlarged screenshot">
+<!-- ══════════════ LIGHTBOX ══════════════ -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Enlarged screenshot" hidden>
+  <button class="lb-x" id="lbClose" aria-label="Close enlarged screenshot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div>
+    <img id="lbImg" src="" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
 </div>
 
-<!-- ═══════════════════════════════════════════
-     JAVASCRIPT
-     ═══════════════════════════════════════════ -->
 <script>
-// ─── Scroll Reveal ───
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- reveal (additive, content is visible without JS) ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.rv,.wipe,.score-cell,#reach').forEach(function(el){ io.observe(el); });
+
+  /* ---------- counters ---------- */
+  function runCount(el){
+    var target = parseInt(el.dataset.count,10);
+    if(!target || reduce){ return; }
+    var dur = 1500, t0 = null;
+    function step(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0)/dur, 1);
+      var eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = Math.floor(eased*target).toLocaleString('en-US');
+      if(p < 1){ requestAnimationFrame(step); }
+      else { el.textContent = target.toLocaleString('en-US'); }
     }
-  });
-}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-// ─── Animated Counters ───
-function animateCounter(el, target, duration = 2200) {
-  let start = null;
-  const step = (timestamp) => {
-    if (!start) start = timestamp;
-    const progress = Math.min((timestamp - start) / duration, 1);
-    // Ease out expo
-    const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-    el.textContent = Math.floor(eased * target).toLocaleString('en-IN');
-    if (progress < 1) requestAnimationFrame(step);
-    else {
-      el.textContent = target.toLocaleString('en-IN');
-      // Add suffix if parent has one
-      const suffix = el.dataset.suffix || el.closest('.metric-number, .hero-stat-number')?.querySelector('.metric-suffix')?.textContent;
-    }
-  };
-  requestAnimationFrame(step);
-}
-
-const counterObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting && !entry.target.dataset.counted) {
-      entry.target.dataset.counted = 'true';
-      const target = parseInt(entry.target.dataset.target || entry.target.textContent);
-      if (target) animateCounter(entry.target, target);
-    }
-  });
-}, { threshold: 0.3 });
-
-document.querySelectorAll('.counter, .hero-stat-number[data-target]').forEach(el => {
-  counterObserver.observe(el);
-});
-
-// ─── Navbar scroll effect ───
-const nav = document.getElementById('nav');
-let lastScroll = 0;
-window.addEventListener('scroll', () => {
-  const currentScroll = window.scrollY;
-  if (currentScroll > 80) {
-    nav.classList.add('scrolled');
-  } else {
-    nav.classList.remove('scrolled');
+    requestAnimationFrame(step);
   }
-  lastScroll = currentScroll;
-}, { passive: true });
+  var cio = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && !e.target.dataset.done){
+        e.target.dataset.done = '1';
+        runCount(e.target);
+        cio.unobserve(e.target);
+      }
+    });
+  },{threshold:.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
 
-// ─── Lightbox ───
-function openLightbox(card) {
-  const img = card.querySelector('img');
-  if (!img) return;
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  lbImg.src = img.src;
-  lbImg.alt = img.alt;
-  lightbox.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
+  /* ---------- nav + scroll progress ---------- */
+  var nav = document.getElementById('nav'), prog = document.getElementById('prog'), ticking = false;
+  function onScroll(){
+    var y = window.scrollY;
+    nav.classList.toggle('stuck', y > 40);
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.scale = (h > 0 ? Math.min(y/h,1) : 0) + ' 1';
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  },{passive:true});
+  onScroll();
 
-function closeLightbox() {
-  document.getElementById('lightbox').classList.remove('active');
-  document.body.style.overflow = '';
-}
+  /* ---------- ambient curve draws with scroll ---------- */
+  var curve = document.getElementById('ambientCurve');
+  if(curve && !reduce){
+    var len = curve.getTotalLength();
+    curve.style.strokeDasharray = len;
+    curve.style.strokeDashoffset = len;
+    var ct = false;
+    function drawCurve(){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? Math.min(window.scrollY/h, 1) : 0;
+      curve.style.strokeDashoffset = len - (len * Math.min(p*1.35, 1));
+      ct = false;
+    }
+    window.addEventListener('scroll', function(){
+      if(!ct){ ct = true; requestAnimationFrame(drawCurve); }
+    },{passive:true});
+    drawCurve();
+  } else if(curve){
+    curve.style.strokeDasharray = 'none';
+    curve.style.strokeDashoffset = '0';
+  }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox();
-});
+  /* ---------- hero sparkline draw-on-load ---------- */
+  var spark = document.getElementById('sparkLine');
+  if(spark && !reduce){
+    var sl = spark.getTotalLength();
+    spark.style.strokeDasharray = sl;
+    spark.style.strokeDashoffset = sl;
+    spark.style.transition = 'stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1) .35s';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ spark.style.strokeDashoffset = '0'; }); });
+    var sfill = document.getElementById('sparkFillPath');
+    if(sfill){
+      sfill.style.opacity = '0';
+      sfill.style.transition = 'opacity 1.1s ease 1.1s';
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ sfill.style.opacity = '.9'; }); });
+    }
+  }
 
-// ─── Smooth anchor links ───
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    e.preventDefault();
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* ---------- before / after scrub ---------- */
+  document.querySelectorAll('.ba-stage').forEach(function(stage){
+    var range = stage.querySelector('.ba-range');
+    var after = stage.querySelector('.ba-after');
+    var handle = stage.querySelector('.ba-handle');
+    function set(v){
+      stage.style.setProperty('--pos', v + '%');
+      after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      handle.style.left = v + '%';
+    }
+    set(range.value);
+    range.addEventListener('input', function(){ set(this.value); });
+
+    /* animate open when it scrolls into view */
+    if(!reduce){
+      var sio = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(!e.isIntersecting) return;
+          sio.unobserve(e.target);
+          var from = parseFloat(range.value), to = 62, t0 = null, dur = 1400;
+          function step(ts){
+            if(!t0) t0 = ts;
+            var p = Math.min((ts - t0)/dur, 1);
+            var eased = 1 - Math.pow(1 - p, 4);
+            var v = from + (to - from)*eased;
+            range.value = v; set(v);
+            if(p < 1) requestAnimationFrame(step);
+          }
+          setTimeout(function(){ requestAnimationFrame(step); }, 220);
+        });
+      },{threshold:.45});
+      sio.observe(stage);
     }
   });
-});
+
+  /* ---------- pointer spotlight on evidence cards ---------- */
+  if(window.matchMedia('(hover:hover)').matches){
+    document.querySelectorAll('.ev').forEach(function(card){
+      card.addEventListener('pointermove', function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb'),
+      lbImg = document.getElementById('lbImg'),
+      lbCap = document.getElementById('lbCap'),
+      lbClose = document.getElementById('lbClose'),
+      lastFocus = null;
+
+  function openLb(src, cap, alt){
+    lastFocus = document.activeElement;
+    lbImg.src = src; lbImg.alt = alt || cap || '';
+    lbCap.textContent = cap || '';
+    lb.hidden = false;
+    requestAnimationFrame(function(){ lb.classList.add('open'); });
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(function(){ lb.hidden = true; lbImg.src = ''; }, 300);
+    if(lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('.ev').forEach(function(fig){
+    var btn = fig.querySelector('.ev-zoom');
+    var img = fig.querySelector('.ev-shot');
+    function go(){ openLb(fig.dataset.shot, fig.dataset.cap, img ? img.alt : ''); }
+    if(btn) btn.addEventListener('click', function(e){ e.stopPropagation(); go(); });
+    fig.addEventListener('click', go);
+  });
+
+  /* DM thumbnails are small on purpose: the pull quote carries the message,
+     the shot corroborates it. Enlarging is how you actually read it. */
+  document.querySelectorAll('.msg-shot').forEach(function(box){
+    var img = box.querySelector('img');
+    if(!img) return;
+    box.setAttribute('role','button');
+    box.setAttribute('tabindex','0');
+    box.setAttribute('aria-label','Enlarge this message screenshot');
+    function go(){ openLb(img.getAttribute('src'), img.alt, img.alt); }
+    box.addEventListener('click', go);
+    box.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); }
+    });
+  });
+
+  lbClose.addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.parentElement === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !lb.hidden) closeLb();
+    if(e.key === 'Tab' && !lb.hidden){ e.preventDefault(); lbClose.focus(); }
+  });
+
+  /* ---------- smooth anchors ---------- */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = this.getAttribute('href');
+      if(id === '#'){ e.preventDefault(); window.scrollTo({top:0, behavior: reduce ? 'auto' : 'smooth'}); return; }
+      var t = document.querySelector(id);
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+    });
+  });
+})();
 </script>
 </body>
 </html>
