@@ -532,6 +532,7 @@ main,.nav,footer{position:relative;z-index:var(--z-base)}
 }
 .ev.full{grid-column:span 12}
 .ev.full .ev-shot{aspect-ratio:2.16;object-position:left top}
+.ev.full.ev--dash .ev-shot{aspect-ratio:1.74;object-position:center}
 .ev--portrait .ev-shot{
   aspect-ratio:3/4;object-fit:contain;object-position:center;
   padding:.9rem;background:var(--surface-2);
@@ -999,6 +1000,15 @@ footer{border-top:1px solid var(--line-soft);padding-block:3rem}
         </figcaption>
       </figure>
 
+      <figure class="ev full ev--dash rv" data-shot="assets/gopal/profile-appearances-peak.webp" data-cap="Gopal's LinkedIn dashboard, April 6, 2026: 123,216 profile appearances in a single week">
+        <button class="ev-zoom" aria-label="Enlarge profile appearances screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/profile-appearances-peak.webp" alt="Gopal's LinkedIn analytics dashboard dated Monday April 6, showing 123,216 profile appearances in the previous week, 1,348 profile viewers, 2,306 post impressions and 917 followers">
+        <figcaption class="ev-cap">
+          <h4>123,216 appearances in a week</h4>
+          <p>How often he surfaced in LinkedIn search and feed results. Same dashboard, same day: 917 followers.</p>
+        </figcaption>
+      </figure>
+
       <figure class="ev ev--fit rv" data-shot="assets/gopal/first-post.webp" data-cap="Gopal's first ever post: 3 AM, production down, $50M payment system">
         <button class="ev-zoom" aria-label="Enlarge first post analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
         <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/first-post.webp" alt="Analytics for Gopal's first post showing 28,784 impressions, 104 reactions and 45 saves" decoding="async">
@@ -1017,16 +1027,16 @@ footer{border-top:1px solid var(--line-soft);padding-block:3rem}
         </figcaption>
       </figure>
 
-      <figure class="ev rv rv-d2" data-shot="assets/gopal/profile-appearances-peak.webp" data-cap="Gopal's LinkedIn dashboard, April 6, 2026: 123,216 profile appearances in a single week">
-        <button class="ev-zoom" aria-label="Enlarge profile appearances screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/profile-appearances-peak.webp" alt="Gopal's LinkedIn analytics dashboard dated Monday April 6, showing 123,216 profile appearances in the previous week, 1,348 profile viewers, 2,306 post impressions and 917 followers">
+      <figure class="ev ev--fit rv rv-d2" data-shot="assets/gopal/second-viral-post.webp" data-cap="Gopal's second viral post: I quit my job at Infosys with no backup plan">
+        <button class="ev-zoom" aria-label="Enlarge second viral post analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/second-viral-post.webp" alt="Analytics for Gopal's second viral post showing 11,654 impressions and 198 reactions" decoding="async">
         <figcaption class="ev-cap">
-          <h4>123,216 appearances in a week</h4>
-          <p>How often he surfaced in LinkedIn search and feed results. Same dashboard, same day: 917 followers.</p>
+          <h4>Then it happened again</h4>
+          <p>"I quit my job at Infosys with no backup plan." Now at 12K impressions.</p>
         </figcaption>
       </figure>
 
-      <figure class="ev rv" data-shot="assets/gopal/recruiters-01.webp" data-cap="Companies whose recruiters viewed Gopal's profile">
+      <figure class="ev wide rv" data-shot="assets/gopal/recruiters-01.webp" data-cap="Companies whose recruiters viewed Gopal's profile">
         <button class="ev-zoom" aria-label="Enlarge recruiter companies screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
         <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/recruiters-01.webp" alt="LinkedIn viewer breakdown showing JPMorgan, Infosys, TCS, Amazon, Accenture, Citi and Deloitte" decoding="async">
         <figcaption class="ev-cap">
@@ -1035,21 +1045,12 @@ footer{border-top:1px solid var(--line-soft);padding-block:3rem}
         </figcaption>
       </figure>
 
-      <figure class="ev rv rv-d1" data-shot="assets/gopal/recruiters-02.webp" data-cap="More enterprise viewers on Gopal's profile">
+      <figure class="ev wide rv rv-d1" data-shot="assets/gopal/recruiters-02.webp" data-cap="More enterprise viewers on Gopal's profile">
         <button class="ev-zoom" aria-label="Enlarge second recruiter companies screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
         <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/recruiters-02.webp" alt="LinkedIn viewer breakdown showing HCLTech, GlobalLogic, NXP Semiconductors, Standard Chartered and Coforge" decoding="async">
         <figcaption class="ev-cap">
           <h4>And kept looking</h4>
           <p>HCLTech · GlobalLogic · NXP Semiconductors · Standard Chartered · Coforge</p>
-        </figcaption>
-      </figure>
-
-      <figure class="ev ev--fit rv rv-d2" data-shot="assets/gopal/second-viral-post.webp" data-cap="Gopal's second viral post: I quit my job at Infosys with no backup plan">
-        <button class="ev-zoom" aria-label="Enlarge second viral post analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
-        <img class="ev-shot" loading="lazy" decoding="async" src="assets/gopal/second-viral-post.webp" alt="Analytics for Gopal's second viral post showing 11,654 impressions and 198 reactions" decoding="async">
-        <figcaption class="ev-cap">
-          <h4>Then it happened again</h4>
-          <p>"I quit my job at Infosys with no backup plan." Now at 12K impressions.</p>
         </figcaption>
       </figure>
 
