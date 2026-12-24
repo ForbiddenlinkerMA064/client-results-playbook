@@ -26,13 +26,16 @@
 
 <style>
 /* Hallmark · shape: Workbench · genre: modern-minimal · theme: Dusk (deal 2/3, seed client-results-one-person-linkedin-393d·3387f8e5·2026-12-24·r0) · redesign: full · job: hire · draw: b55f51
- * hero: poster · nav: edge-aligned · footer: letter close · imagery: one library photograph, the clients' own screenshots · signature: his real analytics screenshot in the hero, a marker running LinkedIn's own line while the count climbs from 7 to 81,581 · dusk: fog/periwinkle-apricot/glass
+ * hero: poster · nav: edge-aligned · footer: letter close · imagery: one library photograph, the clients' own screenshots · signature: his real analytics screenshot in the hero, a marker running LinkedIn's own line while the count climbs from 7 to 81,581 · dusk: fog/periwinkle-apricot/well
  * axes: dark/grotesk-sans/cool · posture: committed · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: V, the draw's Corridor hero was swapped for Poster because the photograph's pale fog sits left of centre */
 /* Hallmark · reworded "Three clients over six months. Every number on this page is a screenshot from the client's own LinkedIn analytics, not a claim you're asked to take on faith." to "Three clients, six months, every number a screenshot of their own analytics." · gate 58, one sentence of twelve words in the hero */
 /* Hallmark · dropped the Client Results tag, the 01 02 03 case numbers, the L1 L2 L3 labels and the verified tag · 54 names eyebrows and numbered markers, and the tag named no verifier */
 /* Hallmark · reworded middle-dot strings to commas in the captions, the message credits and the footer · gate 63, no middle-dot meta strings */
 /* Hallmark · hero-review: fix · 5 findings · 3 resolved 2 partial */
+/* Hallmark · finish-review: subagent · 8 findings · 6 resolved 2 partial · gap: the phone rails still show receipts about 280px wide until tapped, and the close reuses the one library photograph, cropped so the domed hill is out of frame */
+/* Hallmark · answered F4 · button.well is the bone well that holds a screenshot and opens it larger, with a plus in its corner; the one filled pill on the page is .btn */
+/* Hallmark · answered F8 · the owner asked for visible animation by name; the scroll-linked parts are the progress hairline and the depth of the one photograph in the hero and the close, wide screens only, never on text */
 /* Hallmark · dismissed 29 · slate glass over the dusk photograph is the Dusk material, on the readout, the nav and the closing pane only, and Dusk was picked by name */
 /* Hallmark · dismissed 58 · a full redesign keeps the 1,835 words of case evidence as found, cutting them is the owner's call and is listed in the handoff */
 /* Hallmark · dropped 1202681 · a parsing artifact of the alt text "August 1, 2026, showing 81,581", which is still on the page */
@@ -47,17 +50,23 @@
   --text-figure: clamp(2.125rem, 1.2vw + 1.55rem, 2.75rem);
   --glass-deep: oklch(22% 0.018 268 / 0.8);
   --hair: color-mix(in oklab, var(--color-light) 11%, transparent);
-  --dur-replay: 2600ms;
+  --dur-replay: 3200ms;
+  --dur-reveal: 820ms;
+  --text-sub: clamp(1.5rem, 1vw + 1.1rem, 2rem);
+  --well-pad: clamp(var(--space-md), 2.8vw, var(--space-xl));
 }
 
 html { scroll-behavior: smooth; }
 body { font-size: var(--text-body); }
 b, strong { font-weight: 500; color: var(--color-ink); }
-h2 { font-size: var(--text-head); line-height: 1.1; }
+h2 { font-size: var(--text-section); line-height: 1.06; }
+.w { display: inline-block; overflow: clip; vertical-align: bottom; padding: 0.1em 0 0.16em; margin: -0.1em 0 -0.16em; }
+.w > span { display: inline-block; }
 
 /* ---------- controls ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-lg); border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 0.9375rem/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent), 0 10px 24px -14px var(--color-shade); transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .btn:hover { background: var(--color-accent-hi); }
+@media (hover: hover) { .btn:hover { transform: translateY(-1px); } }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
@@ -77,7 +86,8 @@ h2 { font-size: var(--text-head); line-height: 1.1; }
 .nav::before { content: ""; position: absolute; inset: 0; background: var(--glass-deep); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.35); backdrop-filter: blur(var(--glass-blur)) saturate(1.35); box-shadow: inset 0 -1px 0 var(--hair); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
 .nav.is-stuck { color: var(--color-ink); --color-focus: var(--color-accent-hi); }
 .nav.is-stuck::before { opacity: 1; }
-.nav__in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 100%; }
+.nav__in { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); height: 100%; animation: drop 700ms var(--ease-out) 80ms both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-16px); } }
 .wordmark { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; font: 500 1.125rem/1 var(--font-display); letter-spacing: var(--tracking-display); text-decoration: none; }
 .nav__side { display: flex; align-items: center; gap: var(--space-lg); }
 .nav__links { display: flex; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
@@ -98,8 +108,8 @@ h2 { font-size: var(--text-head); line-height: 1.1; }
 /* ---------- hero: poster. The head on the fog, his real analytics on bone beside it, the count in glass under that ---------- */
 .hero { position: relative; isolation: isolate; display: grid; grid-template-rows: 1fr auto 1.2fr; min-height: 100svh; padding-top: var(--nav-h); overflow: clip; color: var(--color-day-ink); }
 .hero__photo { position: absolute; inset: 0 0 auto 0; z-index: -2; height: 108%; margin: 0; }
-.hero__photo > img { object-position: 30% 40%; animation: settle 2800ms var(--ease-out) both; }
-@keyframes settle { from { transform: scale(1.06); } }
+.hero__photo > img { object-position: 30% 40%; animation: settle 3600ms var(--ease-out) both; }
+@keyframes settle { from { transform: scale(1.14); } }
 .hero__scrim { position: absolute; inset: 0; z-index: -1; background:
   radial-gradient(ellipse 50% 54% at 21% 58%, color-mix(in oklab, var(--color-fog) 82%, transparent), color-mix(in oklab, var(--color-fog) 64%, transparent) 46%, transparent 80%),
   linear-gradient(to bottom, transparent 76%, var(--color-paper)); }
@@ -107,14 +117,17 @@ h2 { font-size: var(--text-head); line-height: 1.1; }
 .hero__in { grid-row: 2; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); column-gap: var(--space-3xl); row-gap: var(--space-xl); align-items: center; }
 .hero__text { --color-focus: var(--color-day-ink); }
 .hero h1 { font-size: var(--text-display-s); max-width: 13ch; }
-.hero .lead { margin-top: var(--space-lg); max-width: 32ch; color: var(--color-day-muted); }
-.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+.hero h1 .w > span { animation: word 900ms var(--ease-out) both; animation-delay: calc(160ms + var(--i, 0) * 70ms); }
+.hero .lead { margin-top: var(--space-lg); max-width: 32ch; color: var(--color-day-muted); animation: arrive 800ms var(--ease-out) 660ms both; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); animation: arrive 800ms var(--ease-out) 780ms both; }
+@keyframes word { from { transform: translateY(108%); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(20px); } }
 .hero__actions .btn--quiet { border-color: color-mix(in oklab, var(--color-day-ink) 36%, transparent); }
 .hero__actions .btn--quiet:hover { background: color-mix(in oklab, var(--color-day-ink) 8%, transparent); }
 
 /* the proof: the screenshot itself, cropped to its chart, and the readout that replays it */
-.proof { display: grid; gap: var(--space-sm); min-width: 0; margin: 0; animation: rise 720ms var(--ease-out) 160ms both; }
-@keyframes rise { from { transform: translateY(16px); } }
+.proof { display: grid; gap: var(--space-sm); min-width: 0; margin: 0; animation: arrive-far 1000ms var(--ease-out) 320ms both; }
+@keyframes arrive-far { from { opacity: 0; transform: translateY(48px); } }
 .proof .well { padding: var(--space-lg); box-shadow: var(--shadow-card); }
 .shot { position: relative; display: block; container-type: size; width: 100%; aspect-ratio: 753 / 528; overflow: hidden; border-radius: var(--radius-inner); background: var(--color-card); box-shadow: 0 0 0 1px var(--color-well-rule); --mx: 0.9084; --my: 0.3232; }
 .well .shot img { position: absolute; left: -48.074%; top: -71.97%; width: 212.483%; max-width: none; height: auto; border-radius: 0; box-shadow: none; }
@@ -131,6 +144,22 @@ h2 { font-size: var(--text-head); line-height: 1.1; }
 .readout__ends > div:first-child dd { color: var(--color-accent-2); }
 .readout__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2xs) var(--space-md); margin-top: var(--space-sm); padding-top: var(--space-sm); border-top: 1px solid var(--hair); font-size: 0.9375rem; color: var(--color-muted); }
 .readout__foot .up { color: var(--color-accent); }
+.readout.is-landed .readout__ends > div:last-child dd { transform-origin: 100% 100%; animation: land 560ms var(--ease-out); }
+@keyframes land { 35% { transform: scale(1.08); } }
+.replay { display: inline-flex; align-items: center; min-height: 44px; margin-block: calc(-1 * var(--space-sm)); padding: 0 var(--space-md); border: 1px solid var(--hair); border-radius: var(--radius-pill); background: none; color: var(--color-ink-2); font: 500 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.replay[hidden] { display: none; }
+.replay:hover { background: color-mix(in oklab, var(--color-light) 10%, transparent); color: var(--color-ink); }
+.replay:active { transform: scale(0.96); }
+.replay:focus-visible { outline: 2px solid var(--color-accent-hi); outline-offset: 2px; }
+.replay:disabled { border-color: transparent; background: color-mix(in oklab, var(--color-light) 5%, transparent); color: var(--color-muted); cursor: default; transform: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60.01rem) {
+    .hero__photo { animation: depth linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
+    .close__photo > img { animation: depth-close linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+@keyframes depth { to { transform: translateY(14%); } }
+@keyframes depth-close { from { transform: translateY(-4%) scale(1.16); } to { transform: translateY(4%) scale(1.16); } }
 
 @media (max-width: 60rem) {
   .hero { display: block; min-height: 0; padding: calc(var(--nav-h) + var(--space-xl)) 0 var(--space-2xl); }
@@ -148,13 +177,15 @@ h2 { font-size: var(--text-head); line-height: 1.1; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__photo > img, .proof { animation: none; }
+  .hero__photo > img, .proof, .nav__in, .hero .lead, .hero__actions, .hero h1 .w > span, .readout.is-landed .readout__ends > div:last-child dd { animation: none; }
+  .replay { transition: none; }
   .shot__line, .shot__dot { display: none; }
 }
 
 /* ---------- the page below the photograph: slate paper, ruled lists, bone wells ---------- */
 .section { padding-top: var(--section-gap); }
-.section--case { padding-top: var(--section-gap-l); }
+.section--case { padding-top: var(--section-gap); }
+.section--case > .container::before { content: ""; grid-column: 1 / -1; height: 1px; background: var(--color-rule); }
 .section--tight { padding-top: var(--section-gap-s); }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
 .head { grid-column: 1 / span 7; }
@@ -164,7 +195,7 @@ h2 { font-size: var(--text-head); line-height: 1.1; }
 .figure { font: var(--display-weight) var(--text-figure)/1 var(--font-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
 h3 { font-size: var(--text-title); }
 h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.25; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
-.h-block { max-width: 30ch; font-size: var(--text-head); line-height: 1.1; }
+.h-block { max-width: 30ch; font-size: var(--text-sub); line-height: 1.15; }
 .head--half { grid-column: 1 / span 5; }
 .head--block { margin-top: var(--space-2xl); }
 .head .facts, .head .closing { margin-top: var(--space-xl); }
@@ -207,13 +238,14 @@ h4 { margin: 0; font-family: var(--font-display); font-weight: var(--display-wei
 
 /* wells: bone, holding the real screenshot as one white card */
 .compare .well { display: block; place-items: normal; }
-.well { display: grid; place-items: center; width: 100%; margin: 0; padding: clamp(var(--space-md), 2.8vw, var(--space-xl)); border: 0; border-radius: var(--radius-card); background: var(--color-well); color: var(--color-well-ink); --color-focus: var(--color-accent-hi); }
+.well { display: grid; place-items: center; width: 100%; margin: 0; padding: var(--well-pad); border: 0; border-radius: var(--radius-card); background: var(--color-well); color: var(--color-well-ink); --color-focus: var(--color-accent-hi); }
 .well img { border-radius: var(--radius-inner); background: var(--color-card); box-shadow: 0 0 0 1px var(--color-well-rule), 0 20px 36px -26px var(--color-shade); }
-button.well { cursor: zoom-in; }
+button.well { position: relative; cursor: zoom-in; }
 button.well:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
-button.well { transition: transform var(--dur-short) var(--ease-out); }
-@media (hover: hover) { button.well:hover { transform: translateY(-3px); } }
-button.well:active { transform: translateY(0) scale(0.995); transition-duration: var(--dur-micro); }
+/* every screenshot opens: a plus in the corner says so, on touch as well as on hover */
+button.well::after { content: ""; position: absolute; right: var(--space-sm); bottom: var(--space-sm); width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(var(--color-well-ink), var(--color-well-ink)) center / 12px 2px no-repeat, linear-gradient(var(--color-well-ink), var(--color-well-ink)) center / 2px 12px no-repeat, var(--color-card); box-shadow: 0 0 0 1px var(--color-well-rule), 0 6px 14px -8px var(--color-shade); transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+@media (hover: hover) { button.well:hover::after { background-color: var(--color-accent-soft); transform: scale(1.14); } }
+button.well:active::after { transform: scale(0.94); transition-duration: var(--dur-micro); }
 .cap { margin-top: var(--space-sm); }
 .cap h3, .cap h4 { max-width: none; font: 500 var(--text-body)/1.4 var(--font-body); letter-spacing: 0; }
 .cap p { margin-top: var(--space-3xs); color: var(--color-muted); font-size: 0.9375rem; }
@@ -254,7 +286,8 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 .ba-range:focus-visible { outline: 3px solid var(--color-well-ink); outline-offset: -3px; }
 .ba-handle { position: absolute; top: 0; bottom: 0; left: 0; z-index: 3; width: 2px; margin-left: -1px; background: var(--color-accent-deep); translate: calc(var(--pos) * 1cqw) 0; pointer-events: none; }
 .ba-knob { position: absolute; top: 50%; left: 50%; display: grid; grid-auto-flow: column; gap: var(--space-2xs); place-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--color-accent); box-shadow: inset 0 1px 0 color-mix(in oklab, var(--color-light) 35%, transparent), 0 8px 18px -8px var(--color-shade); translate: -50% -50%; transition: scale var(--dur-short) var(--ease-out); }
-.ba-knob::before, .ba-knob::after { content: ""; width: 2px; height: 14px; border-radius: 1px; background: var(--color-accent-ink); }
+.ba-knob::before, .ba-knob::after { content: ""; width: 8px; height: 8px; border: solid var(--color-accent-ink); border-width: 0 0 2px 2px; rotate: 45deg; }
+.ba-knob::after { rotate: -135deg; }
 .ba-range:hover ~ .ba-handle .ba-knob { scale: 1.06; }
 .ba-range:active ~ .ba-handle .ba-knob { scale: 0.96; }
 .ba-range:focus-visible ~ .ba-handle .ba-knob { outline: 2px solid var(--color-well-ink); outline-offset: 3px; }
@@ -273,17 +306,18 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 
 /* the receipts */
 .wall { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
-.wall .ev { grid-column: span 6; display: flex; flex-direction: column; min-width: 0; margin: 0; }
+.wall .ev { grid-column: span 6; grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; min-width: 0; margin: 0; }
 .wall .ev .well { flex: 1 1 auto; }
 .wall .ev--full { grid-column: 1 / -1; }
 .wall .ev--full .ev-shot { max-width: min(100%, 52rem); }
 .wall .ev--7 { grid-column: span 7; }
 .wall .ev--5 { grid-column: span 5; }
-.ev--tall .ev-shot { width: auto; max-height: 24rem; }
+.wall .ev--tall .well { min-height: 36rem; }
+.wall .ev--tall .ev-shot { position: absolute; inset: 0; margin: auto; width: auto; height: calc(100% - 2 * var(--well-pad)); max-width: calc(100% - 2 * var(--well-pad)); }
 
 /* inbound: the message as the real card on bone */
 .msg-meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); color: var(--color-muted); font-size: 0.9375rem; }
-.msg-meta time { color: var(--color-accent-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.msg-meta time { color: var(--color-ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
 .msg-q { margin-top: var(--space-sm); color: var(--color-ink); line-height: 1.5; }
 .msg-who { display: flex; flex-wrap: wrap; gap: 0 var(--space-xs); margin-top: var(--space-sm); color: var(--color-muted); font-size: 0.9375rem; }
 .msg--lead { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: center; }
@@ -302,14 +336,14 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 .thread .msg-meta { grid-column: 1 / span 3; flex-direction: column; }
 .thread .msg-body { grid-column: 4 / span 5; }
 .thread .msg-q { margin-top: 0; }
-.thread .msg-shot { grid-column: 10 / -1; padding: var(--space-md); }
+.thread .msg-shot { grid-column: 9 / -1; padding: var(--space-md); }
 
 /* ledgers: what happened when, and the three layers */
 .ledger { grid-column: 1 / -1; margin: 0; padding: 0; list-style: none; }
 .ledger > li { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xs); align-items: baseline; padding: var(--space-lg) 0; border-top: 1px solid var(--color-rule); }
 .ledger > li:last-child { border-bottom: 1px solid var(--color-rule); }
 .ledger h3, .ledger h4 { grid-column: 3 / span 3; grid-row: 1; max-width: none; font-size: var(--text-lg); }
-.ledger .when { grid-column: 1 / span 2; grid-row: 1; color: var(--color-accent-2); font-weight: 500; font-variant-numeric: tabular-nums; }
+.ledger .when { grid-column: 1 / span 2; grid-row: 1; color: var(--color-ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
 .ledger .copy { grid-column: 7 / -1; grid-row: 1; }
 .ledger--layers > li { grid-template-rows: auto 1fr; align-items: start; padding: var(--space-xl) 0; }
 .ledger--layers h3 { grid-column: 3 / span 4; font-size: var(--text-title); }
@@ -319,11 +353,12 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 .ledger--layers ul li:last-child { padding-bottom: 0; }
 .ledger--layers ul li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: var(--space-sm); height: 1px; background: var(--color-muted); }
 
-.audience { grid-column: 6 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.audience { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
+.audience > div { padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); }
 .audience h3 { font-size: var(--text-lg); }
 .audience p { margin-top: var(--space-sm); }
 .audience .copy + .copy { color: var(--color-ink); }
-.head--side { grid-column: 1 / span 4; }
+.head--side { grid-column: 1 / span 7; }
 
 .closing { grid-column: 1 / span 8; }
 .closing b, .audience b { font-weight: 500; color: var(--color-ink); }
@@ -333,7 +368,8 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 /* the close and the letter sign-off */
 .close { position: relative; isolation: isolate; margin-top: var(--section-gap); padding: var(--section-gap-l) 0 var(--section-gap); overflow: clip; color: var(--color-day-ink); }
 .close__photo { position: absolute; inset: 0; z-index: -2; margin: 0; }
-.close__photo > img { object-position: 30% 86%; }
+.close__photo > img { object-position: 30% 100%; }
+@media (min-width: 60.01rem) { .close__photo > img { transform-origin: 30% 70%; transform: scale(1.16); } }
 .close__scrim { position: absolute; inset: 0; z-index: -1; background:
   radial-gradient(ellipse 46% 56% at 22% 52%, color-mix(in oklab, var(--color-fog) 84%, transparent), color-mix(in oklab, var(--color-fog) 66%, transparent) 48%, transparent 82%),
   linear-gradient(to bottom, var(--color-paper), transparent 24%, transparent 70%, var(--color-paper)); }
@@ -367,18 +403,30 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 ::view-transition-group(receipt) { animation-duration: 380ms; animation-timing-function: var(--ease-out); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 
-/* motion that waits for its element: rows arrive in date order, the bar grows, never hidden */
+/* motion that waits to be seen. Each kind of evidence arrives its own way, once: heads rise word by word,
+   rows and messages rise in order, screenshots are laid down, the timeline is logged from the left.
+   Nothing is hidden unless the script has set .can-move, which it does only after its observers exist. */
 @media (prefers-reduced-motion: no-preference) {
-  .js [data-arrive]:not(.is-in) > * { transform: translateY(20px); }
-  .js [data-arrive] > * { transition: transform 560ms var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
-  [data-arrive] > :nth-child(2) { --i: 1; } [data-arrive] > :nth-child(3) { --i: 2; } [data-arrive] > :nth-child(4) { --i: 3; } [data-arrive] > :nth-child(5) { --i: 4; } [data-arrive] > :nth-child(6) { --i: 5; } [data-arrive] > :nth-child(7) { --i: 6; }
-  .js .reach:not(.is-in) .reach-out { transform: scaleX(0.04); }
+  .js.can-move [data-r] { transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js.can-move [data-r]:not([data-r="words"]):not(.is-in) { opacity: 0; }
+  .js.can-move [data-r="rise"]:not(.is-in) { transform: translateY(36px); }
+  .js.can-move [data-r="lay"]:not(.is-in) { transform: translateY(56px); }
+  .js.can-move [data-r="log"]:not(.is-in) { transform: translateX(-32px); }
+  .js.can-move [data-r="lay"] .well > img { transition: transform 1000ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms + 80ms); }
+  .js.can-move [data-r="lay"]:not(.is-in) .well > img { transform: translateY(24px); }
+  .js.can-move [data-r="words"] .w > span { transition: transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 55ms); }
+  .js.can-move [data-r="words"]:not(.is-in) .w > span { transform: translateY(108%); }
+  .js.can-move .reach:not(.is-in) .reach-out { transform: scaleX(0.04); }
+  .js.can-move .reach-out { transition-delay: 320ms; }
 }
+@media print { [data-r], .w > span { opacity: 1 !important; transform: none !important; } }
 @media (prefers-reduced-motion: reduce) {
-  .reach-out, .compare.is-live .compare__panel, .ba-knob, button.well, .lb[open] { transition: none; }
+  [data-r], [data-r] .well > img, .w > span { transition: none; opacity: 1; transform: none; }
+  .reach-out, .compare.is-live .compare__panel, .ba-knob, button.well::after, .lb[open] { transition: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none; }
 }
 
+@media (max-width: 75rem) { .audience { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 60rem) {
   .grid { row-gap: var(--space-xl); }
   .head, .head--half, .head--side, .side, .facts--side, .tally--side, .note, .stack, .compare__tabs, .compare__panels, .reach__text, .reach__meter, .closing, .close h2, .close__body, .audience, .foot__brand, .foot__sign { grid-column: 1 / -1; }
@@ -398,7 +446,9 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
   .wall .ev .well, .phones .msg .well, .thread .msg .well { flex: 0 0 auto; height: calc(var(--rail) * var(--tall, 1)); padding: var(--space-md); }
   .phones { --tall: 1.25; }
   .thread { --tall: 0.8; }
-  .wall .ev { justify-content: flex-start; }
+  .wall .ev { display: flex; flex-direction: column; grid-row: auto; justify-content: flex-start; }
+  .wall .ev--tall .well { min-height: 0; }
+  .wall .ev--tall .ev-shot { position: static; height: auto; max-width: 100%; }
   .wall .well img, .phones .well img, .thread .well img { width: auto; max-width: 100%; max-height: calc(var(--rail) * var(--tall, 1) - 2 * var(--space-md)); object-fit: contain; }
   .thread .msg { display: flex; flex-direction: column; gap: var(--space-sm); padding: 0; border: 0; }
   .thread .msg:last-child { border: 0; }
@@ -413,6 +463,7 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
     radial-gradient(ellipse 150% 13rem at 30% 11rem, color-mix(in oklab, var(--color-fog) 86%, transparent), color-mix(in oklab, var(--color-fog) 70%, transparent) 56%, transparent 90%),
     linear-gradient(to bottom, var(--color-paper), transparent 14%, transparent 78%, var(--color-paper)); }
   .close .grid { row-gap: var(--space-xl); }
+  .close__body { background: var(--glass-deep); }
 }
 @media (max-width: 40rem) {
   .close { padding: var(--section-gap) 0; }
@@ -455,7 +506,7 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
 
     <div class="container hero__in">
       <div class="hero__text">
-        <h1>I rebuild LinkedIn profiles into inbound pipelines.</h1>
+        <h1><span class="w" style="--i:0"><span>I</span></span> <span class="w" style="--i:1"><span>rebuild</span></span> <span class="w" style="--i:2"><span>LinkedIn</span></span> <span class="w" style="--i:3"><span>profiles</span></span> <span class="w" style="--i:4"><span>into</span></span> <span class="w" style="--i:5"><span>inbound</span></span> <span class="w" style="--i:6"><span>pipelines.</span></span></h1>
         <p class="lead">Three clients, six months, every number a screenshot of their own analytics.</p>
         <div class="hero__actions">
           <a class="btn" href="#contact">Get a free diagnostic</a>
@@ -482,7 +533,7 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
               <dd><span class="visually-hidden">81,581</span><span aria-hidden="true" data-replay-count data-count="81581">81,581</span></dd>
             </div>
           </dl>
-          <p class="readout__foot"><span>Gopal Sabhadiya, impressions</span> <span><span class="up">+3,585%</span> vs prior 179 days</span></p>
+          <p class="readout__foot"><span>Gopal Sabhadiya, impressions</span> <span><span class="up">+3,585%</span> vs prior 179 days</span> <button class="replay" type="button" data-replay-again hidden aria-label="Replay the six months">Replay</button></p>
         </figcaption>
       </figure>
     </div>
@@ -970,36 +1021,76 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
       var d = new Date(Date.UTC(2026, 1, 4 + Math.round(p * 178)));
       dateEl.textContent = MONTHS[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', 2026';
     };
+    var again = replay.querySelector('[data-replay-again]');
+    var running = false;
     var run = function () {
-      var t0 = null, dur = 2600;
+      if (running) return;
+      running = true;
+      draw(0);
+      readout.classList.remove('is-landed');
+      replay.classList.add('is-replaying');
+      if (again) again.disabled = true;
+      var t0 = null, dur = 3200;
       var step = function (ts) {
         if (t0 === null) t0 = ts;
         var t = Math.min((ts - t0) / dur, 1);
         draw(0.5 - Math.cos(Math.PI * t) / 2);
-        if (t < 1) requestAnimationFrame(step);
-        else setTimeout(function () { replay.classList.remove('is-replaying'); }, 700);
+        if (t < 1) { requestAnimationFrame(step); return; }
+        running = false;
+        readout.classList.add('is-landed');
+        if (again) again.disabled = false;
+        setTimeout(function () { if (!running) replay.classList.remove('is-replaying'); }, 900);
       };
       requestAnimationFrame(step);
     };
-    if (shot && readout && replay.getBoundingClientRect().top < window.innerHeight) {
+    if (shot && readout) {
+      /* it waits at day one until it is on screen in a visible tab, so nobody misses it; Replay runs it again */
       draw(0);
       replay.classList.add('is-replaying');
-      var start = function () { setTimeout(run, 620); };
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+      if (again) { again.hidden = false; again.addEventListener('click', run); }
+      var first = function () { setTimeout(run, performance.now() < 2500 ? 1200 : 300); };
+      var whenSeen = function () {
+        if (!('IntersectionObserver' in window)) { first(); return; }
+        var o = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { o.disconnect(); first(); }
+        }, { threshold: 0.35 });
+        o.observe(replay);
+      };
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(whenSeen, whenSeen); else whenSeen();
     }
   }
 
   /* before and after: the range sets the split; the panels become a switcher when scripting is on */
-  var touched = false;
   var stages = [].slice.call(document.querySelectorAll('.ba-stage'));
   stages.forEach(function (stage) {
     var range = stage.querySelector('.ba-range');
     if (!range) return;
     var set = function () { stage.style.setProperty('--pos', range.value); };
+    var hold = function () { stage._held = true; };
     set();
-    range.addEventListener('input', function () { touched = true; set(); });
-    range.addEventListener('pointerdown', function () { touched = true; });
+    range.addEventListener('input', function () { hold(); set(); });
+    range.addEventListener('pointerdown', hold);
+    range.addEventListener('keydown', hold);
   });
+  /* the wipe plays itself once: all of February, across to August, then back to rest. A touch takes it over. */
+  var sweep = function (stage, wait) {
+    var range = stage && stage.querySelector('.ba-range');
+    if (reduce || !range || stage._held) return;
+    var rest = Number(range.getAttribute('value')) || 42, id = (stage._run = (stage._run || 0) + 1), t0 = null;
+    var put = function (v) { range.value = v; stage.style.setProperty('--pos', v); };
+    var ease = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+    put(100);
+    var step = function (ts) {
+      if (stage._held || stage._run !== id) return;
+      if (t0 === null) t0 = ts + (wait || 0);
+      var t = ts - t0;
+      if (t >= 2100) { put(rest); return; }
+      if (t >= 1400) put(6 + (rest - 6) * ease((t - 1400) / 700));
+      else if (t >= 0) put(100 - 94 * ease(t / 1400));
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
   [].slice.call(document.querySelectorAll('[data-compare]')).forEach(function (cmp, ci) {
     var panels = [].slice.call(cmp.querySelectorAll('.compare__panel'));
     if (panels.length < 2) return;
@@ -1027,23 +1118,24 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
       list.appendChild(tab);
       return tab;
     });
-    var select = function (i, focus) {
+    var select = function (i, focus, play) {
       tabs.forEach(function (t, k) {
         t.setAttribute('aria-selected', k === i ? 'true' : 'false');
         t.tabIndex = k === i ? 0 : -1;
         panels[k].classList.toggle('is-on', k === i);
       });
       if (focus) tabs[i].focus();
+      if (play) sweep(panels[i].querySelector('.ba-stage'), 160);
     };
     tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { select(i); });
+      t.addEventListener('click', function () { select(i, false, true); });
       t.addEventListener('keydown', function (e) {
         var n = tabs.length, j = -1;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') j = (i + 1) % n;
         else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') j = (i - 1 + n) % n;
         else if (e.key === 'Home') j = 0;
         else if (e.key === 'End') j = n - 1;
-        if (j > -1) { e.preventDefault(); select(j, true); }
+        if (j > -1) { e.preventDefault(); select(j, true, true); }
       });
     });
     cmp.insertBefore(list, cmp.firstChild);
@@ -1060,7 +1152,87 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
     }, { threshold: threshold || 0.2 });
     els.forEach(function (el) { io.observe(el); });
   };
-  seen([].slice.call(document.querySelectorAll('[data-arrive], .reach')), function (el) { el.classList.add('is-in'); });
+  /* arrivals. Every kind of evidence is tagged with how it comes in, then shown when it is on screen.
+     A host is watched; its items get .is-in together and stagger by --i. The class that hides anything
+     (.can-move) is set last, so a failure above this line leaves the whole page visible. */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var $$ = function (sel, root) { return [].slice.call((root || document).querySelectorAll(sel)); };
+    var kids = function (el) { return [].slice.call(el.children); };
+    var rail = window.matchMedia('(max-width: 60rem)').matches;
+    var hosts = [];
+    var tag = function (el, kind, i) { el.setAttribute('data-r', kind); el.style.setProperty('--i', i || 0); return el; };
+    var watch = function (host, items, then) { host._items = items; host._then = then; hosts.push(host); };
+    var solo = function (els, kind, order) { els.forEach(function (el, i) { watch(tag(el, kind, order ? order(el, i) : 0), [el]); }); };
+    var words = function (el) {
+      var list = el.textContent.trim().split(/\s+/);
+      el.textContent = '';
+      list.forEach(function (word, i) {
+        var outer = document.createElement('span'), inner = document.createElement('span');
+        outer.className = 'w';
+        outer.style.setProperty('--i', i);
+        inner.textContent = word;
+        outer.appendChild(inner);
+        el.appendChild(outer);
+        if (i < list.length - 1) el.appendChild(document.createTextNode(' '));
+      });
+    };
+    /* heads: the section title rises word by word, what sits under it follows */
+    $$('main .head, .close .grid').forEach(function (head) {
+      var items = kids(head);
+      items.forEach(function (el, i) {
+        if (el.tagName === 'H2' && !el.children.length) { words(el); tag(el, 'words', 0); }
+        else tag(el, 'rise', Math.min(i, 4) * 1.5);
+      });
+      watch(head, items);
+    });
+    /* ruled rows, the three phone messages and the four audiences: in order */
+    $$('.tally, .facts, .phones, .audience').forEach(function (list) {
+      if (list.closest('.head')) return;
+      var items = kids(list);
+      items.forEach(function (el, i) { tag(el, 'rise', Math.min(i, 5)); });
+      watch(list, items);
+    });
+    /* the company names come up one after another */
+    $$('.viewers').forEach(function (box) {
+      var items = $$('.viewers__label', box).map(function (el) { return tag(el, 'rise', 0); });
+      $$('.viewers__list li', box).forEach(function (el, i) { items.push(tag(el, 'name', 1 + i * 0.45)); });
+      watch(box, items);
+    });
+    /* the reach bar grows after its figure arrives */
+    $$('.reach').forEach(function (box) { watch(box, kids(box).map(function (el, i) { return tag(el, 'rise', i * 1.5); })); });
+    /* before and after: the block rises, then the wipe plays itself once */
+    $$('.compare').forEach(function (cmp) {
+      watch(tag(cmp, 'rise', 0), [cmp], function () { sweep(cmp.querySelector('.compare__panel.is-on .ba-stage') || cmp.querySelector('.ba-stage'), 520); });
+    });
+    solo($$('.msg--lead, .note, .side').concat($$('.closing').filter(function (el) { return !el.closest('.head'); })), 'rise');
+    /* screenshots are laid down, two to a row; on a phone rail the whole rail arrives together */
+    $$('.wall, .pair, .stack').forEach(function (box) {
+      var items = $$('.ev', box);
+      if (rail && box.classList.contains('wall')) { items.forEach(function (el, i) { tag(el, 'lay', Math.min(i, 3)); }); watch(box, items); return; }
+      solo(items, 'lay', function (el, i) { return rail || el.classList.contains('ev--full') || box.classList.contains('stack') ? 0 : i % 2; });
+    });
+    /* messages arrive one after another, in the order the page lists them */
+    $$('.thread').forEach(function (list) {
+      var items = kids(list);
+      if (rail) { items.forEach(function (el, i) { tag(el, 'rise', Math.min(i, 3)); }); watch(list, items); return; }
+      solo(items, 'rise');
+    });
+    /* the timeline is logged from the left, entry by entry; the three layers stack up */
+    $$('.ledger').forEach(function (list) { solo(kids(list), list.classList.contains('ledger--layers') ? 'rise' : 'log'); });
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var el = e.target;
+        if (!e.isIntersecting || (e.intersectionRatio < 0.12 && e.intersectionRect.height < window.innerHeight * 0.22)) return;
+        io.unobserve(el);
+        el.classList.add('is-in');
+        el._items.forEach(function (item) { item.classList.add('is-in'); });
+        if (el._then) el._then();
+      });
+    }, { threshold: [0, 0.12, 0.3], rootMargin: '0px 0px -6% 0px' });
+    hosts.forEach(function (host) { io.observe(host); });
+    document.documentElement.classList.add('can-move');
+  }
   if (!reduce) {
     seen([].slice.call(document.querySelectorAll('.tally [data-count]')), function (el) {
       var end = Number(el.getAttribute('data-count')), t0 = null, dur = 900;
@@ -1072,18 +1244,6 @@ button.well:active { transform: translateY(0) scale(0.995); transition-duration:
       };
       requestAnimationFrame(step);
     }, 0.6);
-    seen(stages.slice(0, 1), function (stage) {
-      var range = stage.querySelector('.ba-range'), from = Number(range.value), t0 = null, dur = 1300;
-      var step = function (ts) {
-        if (touched) return;
-        if (t0 === null) t0 = ts;
-        var t = Math.min((ts - t0) / dur, 1);
-        range.value = from + 16 * Math.sin(Math.PI * t) * (1 - t * 0.2);
-        stage.style.setProperty('--pos', range.value);
-        if (t < 1) requestAnimationFrame(step); else { range.value = from; stage.style.setProperty('--pos', from); }
-      };
-      setTimeout(function () { requestAnimationFrame(step); }, 260);
-    }, 0.55);
   }
 
   /* the enlarged receipt: the thumbnail grows into the dialog where the browser can do it */
